@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Search Console AI Clicks, CTR and Query Groups | AIkonX</title><meta name="description" content="Google added clicks and CTR to Search Console's AI reports, plus AI query groups with impression share. What changed, how to read it and what to check."><link rel="canonical" href="https://aikonx.com.au/blog/search-console-ai-clicks-query-groups/"><meta name="author" content="Vivek Yedla"><link rel="icon" href="/favicon.ico"><meta property="og:type" content="article"><meta property="og:site_name" content="AIkonX"><meta property="og:locale" content="en_AU"><meta property="og:title" content="Search Console AI Clicks, CTR and Query Groups | AIkonX"><meta property="og:description" content="Google added clicks and CTR to Search Console's AI reports, plus AI query groups with impression share. What changed, how to read it and what to check."><meta property="og:url" content="https://aikonx.com.au/blog/search-console-ai-clicks-query-groups/"><meta property="og:image" content="https://aikonx.com.au/assets/images/blog/ai-visibility-reports-hero-1280.webp"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="853"><meta property="og:image:alt" content="The same question travelling down two different collection paths and producing two different answer cards"><meta property="article:published_time" content="2026-12-06"><meta property="article:modified_time" content="2026-12-06"><meta property="article:author" content="https://www.linkedin.com/in/vivek-reddy-yedla/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Search Console AI Clicks, CTR and Query Groups | AIkonX"><meta name="twitter:description" content="Google added clicks and CTR to Search Console's AI reports, plus AI query groups with impression share. What changed, how to read it and what to check."><meta name="twitter:image" content="https://aikonx.com.au/assets/images/blog/ai-visibility-reports-hero-1280.webp"><meta name="twitter:image:alt" content="The same question travelling down two different collection paths and producing two different answer cards"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="/pages.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Search Console now shows clicks and CTR for AI results, plus AI query groups","description":"Google added clicks and CTR to Search Console's AI reports, plus AI query groups with impression share. What changed, how to read it and what to check.","inLanguage":"en-AU","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"Vivek Yedla","url":"https://www.linkedin.com/in/vivek-reddy-yedla/","sameAs":["https://www.linkedin.com/in/vivek-reddy-yedla/"]},"image":"https://aikonx.com.au/assets/images/blog/ai-visibility-reports-hero-1280.webp","publisher":{"@id":"https://aikonx.com.au/#organization"},"mainEntityOfPage":"https://aikonx.com.au/blog/search-console-ai-clicks-query-groups/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Search Console now show clicks from AI Overviews and AI Mode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Google's 1 December 2026 post says clicks and average CTR were added to the generative AI performance reports for Search results, which include AI Overviews and AI Mode, and for Discover."}},{"@type":"Question","name":"What is impression share in the AI query groups card?","acceptedAnswer":{"@type":"Answer","text":"Google defines it as the percentage of Search generative AI responses for a query group that included at least one link to your property, out of all generative AI responses for that group's queries on Google Search. It is shown as one of five bands, from 0 to 20% up to 80 to 100%, for groups with more than 100 impressions."}},{"@type":"Question","name":"Why can't I see individual AI queries?","acceptedAnswer":{"@type":"Answer","text":"Google says AI-driven searches are often longer, more conversational and unique to each person, so it can't expose individual queries while meeting its privacy standards. It groups semantically similar queries instead."}},{"@type":"Question","name":"Why don't I see the generative AI report in my account?","acceptedAnswer":{"@type":"Answer","text":"Google's Help page says this usually happens when your property hasn't received enough impressions in generative AI features on Google Search. It can also happen if you have excluded your property from Search generative AI features."}},{"@type":"Question","name":"Does the report include Search Labs or the Gemini app?","acceptedAnswer":{"@type":"Answer","text":"No. Google's Help page says the Search report covers AI Overviews and AI Mode on Google Search. It excludes Search Labs experiments, the Gemini app and other non-Search Google products."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aikonx.com.au/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aikonx.com.au/blog/"},{"@type":"ListItem","position":3,"name":"Search Console now shows clicks and CTR for AI results, plus AI query groups","item":"https://aikonx.com.au/blog/search-console-ai-clicks-query-groups/"}]}</script>
+<style>
+.prose h3{margin:28px 0 0;font-size:1.2rem;font-weight:600;letter-spacing:-.02em;color:#0a0a0a}
+.prose ol,.prose ul{margin:14px 0 0 22px;color:#59646d;font-size:clamp(15px,1.25vw,18px);line-height:1.65}
+.prose li{margin-top:8px}
+.prose strong{color:#1a1a1a;font-weight:600}
+.post-page .post-cover{max-width:720px}
+.post-page .post-cover img{aspect-ratio:3/2;background:#f5ece2}
+.post-page .prose .tg-src li{font-size:15px;overflow-wrap:anywhere}
+.post-byline__name a{color:#006cd2}
+.bands{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.prose .bands{margin:18px 0 0;color:#1a1a1a}
+.bands li{margin:0;padding:14px 4px;border-radius:10px;background:#f5ece2;text-align:center;font-weight:600;font-size:14px;line-height:1.3}
+.bands li:nth-child(2){background:#ecdfcf}.bands li:nth-child(3){background:#e2d0b9}.bands li:nth-child(4){background:#d6c0a3}.bands li:nth-child(5){background:#c9b08d}
+.bands-cap{margin:8px 0 0;font-size:14px;color:#6b7378}
+@media(max-width:520px){.bands{grid-template-columns:1fr}.bands li{padding:10px}}
+</style><link rel="stylesheet" href="/blog/article.css?v=5"><script src="/blog/article.js?v=5" defer></script></head><body class="post-page"><header class="nav"><nav class="nav__links" aria-label="Primary"><a href="/">Home</a><a href="/services/">Services</a><a href="/about/">Company</a><a href="/blog/">Blog</a></nav><a class="logo" href="/" aria-label="AIkonX"><img src="/assets/images/logo-322.webp" srcset="/assets/images/logo-322.webp 322w, /assets/images/logo-508.webp 508w" sizes="(max-width:700px) 254px, 161px" alt="AIkonX" width="128" height="51"></a><a class="btn btn--nav" href="/contact/"><span class="btn__label">Book Demo</span><span class="btn__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h10.2M10.4 5.6 15.2 10l-4.8 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></header><div class="mobile-menu" id="mobile-menu" hidden><nav class="mobile-menu__links" aria-label="Mobile primary"><a href="/">Home</a><a href="/services/">Services</a><a href="/about/">Company</a><a href="/blog/">Blog</a></nav><a class="btn btn--nav" href="/contact/"><span class="btn__label">Book Demo</span><span class="btn__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h10.2M10.4 5.6 15.2 10l-4.8 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<section class="pagehero"><p class="eyebrow"><a href="/blog/">Blog</a></p><h1 class="headline">Search Console now shows clicks and CTR for AI results, plus AI query groups</h1><p class="lede">Google has added clicks and click-through rate (CTR) to the generative AI reports in Search Console. It has also added AI query groups with impression share to the Search Console Insights report. Google announced the update on 1 December 2026. Until then, the AI reports could tell you how often your links appeared. They could not tell you how many people clicked.</p><div class="post-byline"><div><span class="post-byline__name">By <a href="https://www.linkedin.com/in/vivek-reddy-yedla/" rel="author noopener" target="_blank">Vivek Yedla</a> · 6 December 2026</span></div></div><figure class="post-cover"><img src="/assets/images/blog/ai-visibility-reports-hero-1280.webp" srcset="/assets/images/blog/ai-visibility-reports-hero-800.webp 800w, /assets/images/blog/ai-visibility-reports-hero-1280.webp 1280w" sizes="(max-width:752px) calc(100vw - 32px), 720px" alt="The same question travelling down two different collection paths and producing two different answer cards" width="1280" height="853" fetchpriority="high"></figure></section>
+
+<main class="section"><article class="prose">
+
+<p>This post covers what Google says changed, how to read the new numbers, what they cannot tell you, and a short checklist for an Australian small business or marketing team.</p>
+
+<h2>What changed on 1 December 2026</h2>
+
+<p>Google's Search Central blog listed four updates in its post of 1 December 2026. Two matter most to most businesses:</p>
+
+<ul>
+<li><strong>AI clicks and CTR.</strong> Google says you can now see how many clicks your content gets from generative AI features in Search and Discover, alongside impressions and CTR.</li>
+<li><strong>AI query groups and impression share.</strong> Google says you get a list of query groups, with your impression share for each, showing what people searched when your property appeared in Search generative AI features.</li>
+</ul>
+
+<p>The other two updates are generative AI reporting for platform properties (Instagram, TikTok, X and YouTube content) and property groups, which combine related web and platform properties into one overview. They matter mainly to publishers, brands and creators who run several verified properties, so this post doesn't go further into them.</p>
+
+<h2>Clicks and CTR in the generative AI performance reports</h2>
+
+<p>Google launched the dedicated generative AI performance reports on 3 June 2026. At launch they focused on impressions, and Google said it was working on additional metrics over time. From 1 December, Google says, both the Search report and the Discover report include clicks and average CTR.</p>
+
+<p>Google's Help page for the Search report defines the three metrics:</p>
+
+<ul>
+<li><strong>Clicks:</strong> the number of times a user clicked to your site from a generative AI feature in Google Search.</li>
+<li><strong>Impressions:</strong> how many times links to your site were shown to a user in a generative AI feature on Google Search.</li>
+<li><strong>CTR:</strong> the click count divided by the impression count.</li>
+</ul>
+
+<p>The Search report covers AI Overviews and AI Mode. Google's Help page says it doesn't include data from experiments in Search Labs, the Gemini app or other non-Search Google products.</p>
+
+<p>You work with it the way you work with the main Performance report. Google says you can toggle Total clicks, Total impressions and Average CTR above the chart, then slice the data by dimension. The Help page lists pages, countries, dates and devices, plus a search type filter for text-based and multimodal searches. It also says the report has an export button.</p>
+
+<p>One detail to know before you compare numbers. Google's Help page says dates in this report are in Pacific Time. For an Australian business, a day in the report won't line up exactly with a day on your own clock.</p>
+
+<h2>AI query groups and impression share</h2>
+
+<p>Google's post explains that AI-driven searches tend to be longer, more conversational and unique to each person. Because so many are one-of-a-kind, Google says it can't show individual queries while meeting its privacy standards.</p>
+
+<p>Instead, Google has updated the "Queries leading to your site" section of the Search Console Insights report. The section now has two cards: All search results, and a new Generative AI features card.</p>
+
+<p>For properties that appear in Search generative AI features, the new card groups semantically similar queries into top, trending up and trending down query groups. Each group shows two metrics:</p>
+
+<ul>
+<li><strong>Impressions:</strong> the total impressions your property received in Search generative AI features across the queries in that group.</li>
+<li><strong>Impression share:</strong> per Google, the percentage of Search generative AI responses for a query group that included at least one link to your property, out of all generative AI responses for the queries in that group on Google Search.</li>
+</ul>
+
+<p>Google says impression share appears as a five-segment range, and shows for query groups with more than 100 impressions:</p>
+
+<ol class="bands" role="img" aria-label="Five impression share bands: 0 to 20%, 20 to 40%, 40 to 60%, 60 to 80% and 80 to 100%"><li>0 to 20%</li><li>20 to 40%</li><li>40 to 60%</li><li>60 to 80%</li><li>80 to 100%</li></ol>
+<p class="bands-cap">The five impression share bands Google describes. Diagram only, not a Search Console screenshot.</p>
+
+<p>A worked example makes the definition easier to hold. Say a query group is "emergency plumber in Melbourne". If your impression share for that group sits in the 20 to 40% band, then between a fifth and two fifths of the AI responses Google produced for those queries linked to your site. The example is ours, for illustration only. It isn't real data.</p>
+
+<h2>What the new data does and doesn't tell you</h2>
+
+<p><strong>It tells you:</strong></p>
+
+<ul>
+<li>Whether people who see your link in an AI Overview or AI Mode answer click it, through click counts and CTR.</li>
+<li>Which pages get those clicks, through the pages dimension.</li>
+<li>Which topics the AI answers that included you were about, through query groups.</li>
+<li>Roughly how often you are included for those topics, through impression share bands.</li>
+</ul>
+
+<p><strong>It doesn't tell you:</strong></p>
+
+<ul>
+<li><strong>The exact questions people asked.</strong> Google groups queries and doesn't expose individual ones.</li>
+<li><strong>A precise share.</strong> Impression share is shown in 20-point bands, and only for groups with more than 100 impressions.</li>
+<li><strong>Anything outside Google Search.</strong> The report doesn't include Search Labs experiments, the Gemini app or other non-Search Google products.</li>
+<li><strong>What happened after the click.</strong> Search Console stops at your site's door. Enquiries, calls and sales come from your own analytics and call tracking.</li>
+<li><strong>Why a number moved.</strong> The report gives counts, not causes, so treat a single week with caution.</li>
+</ul>
+
+<p>Google's Help page also says chart totals and table totals can differ because the chart is aggregated by property and the page table by page. Check which one you are reading before you quote a number.</p>
+
+<h2>Will you see it?</h2>
+
+<p>Google's Help page says that as of 31 August 2026 it rolled out the generative AI performance report to all properties worldwide. It adds that you may not see the report if your property hasn't received enough impressions in generative AI features on Google Search. It also says the report can be missing if you have excluded your property from Search generative AI features.</p>
+
+<p>Google's 1 December post says the Insights update is rolling out, so the new query group card may not appear on every account yet.</p>
+
+<h2>A practical checklist for an Australian business</h2>
+
+<ol>
+<li><strong>Open the generative AI performance report for your property.</strong> If it isn't there, note it and revisit later. Google's stated reasons are too few AI impressions or an exclusion setting.</li>
+<li><strong>Turn on clicks and CTR.</strong> Toggle Total clicks, Total impressions and Average CTR above the chart, then export the data so you have a baseline.</li>
+<li><strong>Check the date range.</strong> Compare equal periods and remember the dates use Pacific Time.</li>
+<li><strong>Look at the pages tab.</strong> Note which pages draw AI clicks. Protect them from accidental changes.</li>
+<li><strong>Filter by country.</strong> For a local business, see how much of the activity comes from Australia.</li>
+<li><strong>Open the Insights report and find the Generative AI features card.</strong> Write down your top, trending up and trending down query groups.</li>
+<li><strong>Read impression share as a band, not a number.</strong> Record the band for each group and re-check monthly. A move from one band to the next is a prompt to look closer, not proof of anything on its own.</li>
+<li><strong>Match it to real enquiries.</strong> Compare AI clicks with form fills and calls in your own analytics. If calls aren't tracked, the click count only tells half the story. See our <a href="/services/analytics-tracking/">analytics and tracking service</a>.</li>
+<li><strong>Change one thing at a time.</strong> If a query group matters to your business and you sit in a low band, improve the page that answers it, then measure again next month. See our <a href="/services/ai-search-optimization/">AI search optimisation service</a>. No one can promise a particular result in AI answers.</li>
+</ol>
+
+<h2>How this fits with the rest of your measurement</h2>
+
+<p>Search Console's AI reports measure one thing: how your links perform in Google's AI features on Google Search. For the first time they include clicks. They are still a partial view of how people find a business through AI tools.</p>
+
+<h2>FAQ</h2>
+
+<h3>Does Search Console now show clicks from AI Overviews and AI Mode?</h3>
+
+<p>Yes. Google's 1 December 2026 post says clicks and average CTR were added to the generative AI performance reports for Search results, which include AI Overviews and AI Mode, and for Discover.</p>
+
+<h3>What is impression share in the AI query groups card?</h3>
+
+<p>Google defines it as the percentage of Search generative AI responses for a query group that included at least one link to your property, out of all generative AI responses for that group's queries on Google Search. It is shown as one of five bands, from 0 to 20% up to 80 to 100%, for groups with more than 100 impressions.</p>
+
+<h3>Why can't I see individual AI queries?</h3>
+
+<p>Google says AI-driven searches are often longer, more conversational and unique to each person, so it can't expose individual queries while meeting its privacy standards. It groups semantically similar queries instead.</p>
+
+<h3>Why don't I see the generative AI report in my account?</h3>
+
+<p>Google's Help page says this usually happens when your property hasn't received enough impressions in generative AI features on Google Search. It can also happen if you have excluded your property from Search generative AI features.</p>
+
+<h3>Does the report include Search Labs or the Gemini app?</h3>
+
+<p>No. Google's Help page says the Search report covers AI Overviews and AI Mode on Google Search. It excludes Search Labs experiments, the Gemini app and other non-Search Google products.</p>
+
+<h2>Want help reading it?</h2>
+
+<p>If you'd like help setting up the tracking that connects these clicks to enquiries, or planning page changes for the query groups that matter to you, <a href="/contact/">get in touch</a>.</p>
+
+<h2>Sources</h2>
+
+<ul class="tg-src">
+<li>Google Search Central Blog, <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights?hl=en" target="_blank" rel="noopener">Deeper insights into your Search generative AI and property group performance in Search Console</a>, 1 December 2026</li>
+<li>Search Console Help, <a href="https://support.google.com/webmasters/answer/16984139?hl=en" target="_blank" rel="noopener">Generative AI performance report (Search)</a></li>
+<li>Google Search Central Blog, <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">Introducing Search Generative AI performance reports in Search Console</a>, 3 June 2026</li>
+</ul>
+
+<div class="post-back"><a href="/blog/">&larr; Back to all articles</a></div>
+</article></main>
+
+<footer class="footer"><div class="footer__top"><div><div class="footer__brand"><img src="/assets/images/logo-508.webp" alt="AIkonX" width="290" height="116" loading="lazy"></div><p class="footer__tag">Full-funnel digital marketing that turns ad spend into predictable, measurable growth.</p></div><nav class="footer__col" aria-label="Company"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a></nav><nav class="footer__col" aria-label="Services"><h3>Services</h3><a href="/#services">Paid Search</a><a href="/#services">Paid Social</a><a href="/#services">SEO &amp; Content</a><a href="/#services">Analytics &amp; CRO</a></nav><div class="footer__col"><h3>Get in touch</h3><p class="footer__contact">22 Kings Place<br>South Melbourne VIC 3205, Australia</p><a href="mailto:hello@aikonx.com.au">hello@aikonx.com.au</a><a href="tel:+61370581446">+61 3 7058 1446</a></div></div><div class="footer__bottom"><p class="footer__copy">&copy; 2026 AIkonX. All rights reserved.</p><div class="footer__legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a></div></div></footer><script src="/pages.js"></script></body></html>
