@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Performance Max Image Extraction Now On by Default | AIkonX</title><meta name="description" content="Since 4 Dec 2026, new Performance Max campaigns have image extraction on by default. What changed, who it affects, what to check and how to opt out."><link rel="canonical" href="https://aikonx.com.au/blog/performance-max-image-extraction-default/"><meta name="author" content="Vivek Yedla"><link rel="icon" href="/favicon.ico"><meta property="og:type" content="article"><meta property="og:site_name" content="AIkonX"><meta property="og:locale" content="en_AU"><meta property="og:title" content="Performance Max Image Extraction Now On by Default | AIkonX"><meta property="og:description" content="Since 4 Dec 2026, new Performance Max campaigns have image extraction on by default. What changed, who it affects, what to check and how to opt out."><meta property="og:url" content="https://aikonx.com.au/blog/performance-max-image-extraction-default/"><meta property="og:image" content="https://aikonx.com.au/assets/images/blog/pd-pmax-image-extraction-1024.webp"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="683"><meta property="og:image:alt" content="Illustration of a laptop showing a landing page with its images being highlighted"><meta property="article:published_time" content="2026-12-05"><meta property="article:modified_time" content="2026-12-05"><meta property="article:author" content="https://www.linkedin.com/in/vivek-reddy-yedla/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Performance Max Image Extraction Now On by Default | AIkonX"><meta name="twitter:description" content="Since 4 Dec 2026, new Performance Max campaigns have image extraction on by default. What changed, who it affects, what to check and how to opt out."><meta name="twitter:image" content="https://aikonx.com.au/assets/images/blog/pd-pmax-image-extraction-1024.webp"><meta name="twitter:image:alt" content="Illustration of a laptop showing a landing page with its images being highlighted"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="/pages.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Performance Max image extraction is now on by default for new campaigns","description":"Since 4 Dec 2026, new Performance Max campaigns have image extraction on by default. What changed, who it affects, what to check and how to opt out.","inLanguage":"en-AU","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Person","name":"Vivek Yedla","url":"https://www.linkedin.com/in/vivek-reddy-yedla/","sameAs":["https://www.linkedin.com/in/vivek-reddy-yedla/"]},"image":"https://aikonx.com.au/assets/images/blog/pd-pmax-image-extraction-1024.webp","publisher":{"@id":"https://aikonx.com.au/#organization"},"mainEntityOfPage":"https://aikonx.com.au/blog/performance-max-image-extraction-default/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is image extraction on by default for all Performance Max campaigns?","acceptedAnswer":{"@type":"Answer","text":"No. Google says it is on by default for newly created Performance Max campaigns from 4 December 2026. Existing campaigns keep their current configurations."}},{"@type":"Question","name":"Does turning off Dynamic Image Extensions at account level stop it?","acceptedAnswer":{"@type":"Answer","text":"Not for new campaigns. Google says the new campaign-level default applies even when Dynamic Image Extensions are disabled at the account level."}},{"@type":"Question","name":"What does image extraction do?","acceptedAnswer":{"@type":"Answer","text":"Google says its AI scans the landing pages you provide for high-resolution images to enrich creative assets and expand reach across Search, YouTube, Display, Discover, Gmail and Maps."}},{"@type":"Question","name":"How do I turn it off on a new campaign?","acceptedAnswer":{"@type":"Answer","text":"In the API, set GENERATE_IMAGE_EXTRACTION to OPTED_OUT in the campaign's asset_automation_settings. Google's post does not describe the UI or Editor steps, so check the asset settings in those tools when you create a campaign."}},{"@type":"Question","name":"Can I change it on an existing campaign?","acceptedAnswer":{"@type":"Answer","text":"Yes, in the API. Google says to send a campaign update targeting asset_automation_settings, and to include your other automation entries because the update replaces the whole array."}},{"@type":"Question","name":"Do I need to own the images on my landing pages?","acceptedAnswer":{"@type":"Answer","text":"Google's post says to confirm you own the legal rights or permissions to the images on your landing pages and allow Google to use them for commercial and advertising purposes."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aikonx.com.au/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aikonx.com.au/blog/"},{"@type":"ListItem","position":3,"name":"Performance Max image extraction is now on by default for new campaigns","item":"https://aikonx.com.au/blog/performance-max-image-extraction-default/"}]}</script>
+<style>
+.prose h3{margin:28px 0 0;font-size:1.2rem;font-weight:600;letter-spacing:-.02em;color:#0a0a0a}
+.prose ol,.prose ul{margin:14px 0 0 22px;color:#59646d;font-size:clamp(15px,1.25vw,18px);line-height:1.65}
+.prose li{margin-top:8px}
+.prose strong{color:#1a1a1a;font-weight:600}
+.prose code{font-size:.9em;background:#f5ece2;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.post-page .post-cover{max-width:720px}
+.post-page .post-cover img{aspect-ratio:3/2;background:#f5ece2}
+.post-page .prose .tg-src li{font-size:15px;overflow-wrap:anywhere}
+.post-byline__name a{color:#006cd2}
+</style><link rel="stylesheet" href="/blog/article.css?v=5"><script src="/blog/article.js?v=5" defer></script></head><body class="post-page"><header class="nav"><nav class="nav__links" aria-label="Primary"><a href="/">Home</a><a href="/services/">Services</a><a href="/about/">Company</a><a href="/blog/">Blog</a></nav><a class="logo" href="/" aria-label="AIkonX"><img src="/assets/images/logo-322.webp" srcset="/assets/images/logo-322.webp 322w, /assets/images/logo-508.webp 508w" sizes="(max-width:700px) 254px, 161px" alt="AIkonX" width="128" height="51"></a><a class="btn btn--nav" href="/contact/"><span class="btn__label">Book Demo</span><span class="btn__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h10.2M10.4 5.6 15.2 10l-4.8 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></header><div class="mobile-menu" id="mobile-menu" hidden><nav class="mobile-menu__links" aria-label="Mobile primary"><a href="/">Home</a><a href="/services/">Services</a><a href="/about/">Company</a><a href="/blog/">Blog</a></nav><a class="btn btn--nav" href="/contact/"><span class="btn__label">Book Demo</span><span class="btn__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h10.2M10.4 5.6 15.2 10l-4.8 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<section class="pagehero"><p class="eyebrow"><a href="/blog/">Blog</a></p><h1 class="headline">Performance Max image extraction is now on by default for new campaigns</h1><p class="lede">On 4 December 2026, Google switched image extraction on by default for newly created Performance Max campaigns. If you launch a new campaign now, Google's AI can scan your landing pages for images unless someone has turned that off. This post covers what changed, who it affects, what to check and how to opt out.</p><div class="post-byline"><div><span class="post-byline__name">By <a href="https://www.linkedin.com/in/vivek-reddy-yedla/" rel="author noopener" target="_blank">Vivek Yedla</a> · 5 December 2026</span></div></div><figure class="post-cover"><img src="/assets/images/blog/pd-pmax-image-extraction-1024.webp" srcset="/assets/images/blog/pd-pmax-image-extraction-800.webp 800w, /assets/images/blog/pd-pmax-image-extraction-1024.webp 1024w" sizes="(max-width:752px) calc(100vw - 32px), 720px" alt="Illustration of a laptop showing a landing page with its images being highlighted" width="1024" height="683" fetchpriority="high"></figure></section>
+
+<main class="section"><article class="prose">
+
+<h2>What changed</h2>
+
+<p>Google announced the change on its Google Ads Developer Blog on 21 October 2026. From 4 December 2026, image extraction (<code>GENERATE_IMAGE_EXTRACTION</code>) is enabled by default (<code>OPTED_IN</code>) for newly created Performance Max campaigns. Google says this applies across the Google Ads API, the Google Ads UI and Google Ads Editor.</p>
+
+<p>Google describes image extraction like this: its AI scans the landing pages you provide for high-resolution images, then uses them to enrich creative assets and expand reach across Search, YouTube, Display, Discover, Gmail and Maps.</p>
+
+<p>The detail that matters most is where the default sits. Google says the new campaign-level default applies even if Dynamic Image Extensions are switched off at the account level. Before this, a campaign left unset inherited the account-level setting. For new campaigns, that inheritance no longer decides the outcome.</p>
+
+<h2>Who it affects</h2>
+
+<p><strong>Anyone creating a new Performance Max campaign.</strong> That includes agencies and in-house teams building campaigns in the interface, in Editor or through the API.</p>
+
+<p><strong>Advertisers who switched off Dynamic Image Extensions.</strong> If you turned the account-level setting off and assumed that covered everything, it does not cover campaigns created from 4 December.</p>
+
+<p><strong>Existing campaigns.</strong> Google says existing Performance Max campaigns keep their current configurations. So this is mainly a check on campaigns you build from here on.</p>
+
+<p>If you have one long-running Performance Max campaign and no plans to create another, nothing changes for that campaign because of this announcement.</p>
+
+<h2>What to check on new campaigns</h2>
+
+<p>Image extraction pulls from the pages you send traffic to. That makes your landing pages part of your creative.</p>
+
+<ul>
+<li><strong>Landing page images.</strong> Open the final URL you plan to use and look at every large image on it. Old product shots, outdated branding, staff who have left and low-quality photos are all candidates. If a page would embarrass you in an ad, fix the page or choose a different one.</li>
+<li><strong>Brand safety.</strong> Check for images that sit awkwardly outside their context, such as a before-and-after photo, a testimonial headshot or a stock image that suits a blog post but not an ad on YouTube or Discover.</li>
+<li><strong>Image rights.</strong> Google's post tells advertisers to confirm they own the legal rights or permissions for the images on their landing pages, and that Google may use them for commercial and advertising purposes. If your site uses images from a photographer, a stock library or a client, check the licence terms.</li>
+<li><strong>Asset reports.</strong> After launch, review the campaign's asset reporting to see which images are being served. Google's post does not describe what that reporting shows for extracted images, so treat this as a habit to build and confirm what your account displays.</li>
+</ul>
+
+<p>If you want a second pair of eyes before launch, our <a href="https://aikonx.com.au/services/google-ads/">Google Ads service</a> includes Performance Max campaign setup and review.</p>
+
+<h2>What to check on existing campaigns</h2>
+
+<p>Google says existing campaigns keep their current setup, but it also gives a way to audit them. In the API, you can query the <code>asset_automation_settings</code> field on your Performance Max campaigns using Google Ads Query Language (GAQL). Google's post says that if a campaign has no entry for <code>GENERATE_IMAGE_EXTRACTION</code>, it is relying on the inherited account-level setting.</p>
+
+<p>To look at the account-level setting in the interface, Google lists these steps:</p>
+
+<ol>
+<li>Go to Campaigns, then Assets.</li>
+<li>Open the three-dot More menu and choose Account-level automated assets.</li>
+<li>Open the three-dot menu again and choose Advanced settings.</li>
+<li>Check whether Dynamic images is On or Off.</li>
+</ol>
+
+<p>Write down what you find for each account. It is the quickest way to know which campaigns would behave differently if you rebuilt them today.</p>
+
+<h2>How to opt out</h2>
+
+<p>Google's instruction is to set <code>OPTED_OUT</code> explicitly on new campaigns. In the API, image extraction is managed at the campaign level through the <code>asset_automation_settings</code> field, using the <code>GENERATE_IMAGE_EXTRACTION</code> automation type. Google's example sets <code>assetAutomationStatus</code> to <code>OPTED_OUT</code> in the campaign creation request.</p>
+
+<p>To change an existing campaign, Google says to send a campaign update targeting <code>asset_automation_settings</code>. One warning from the post: this is a repeated field, and providing new settings replaces the whole array. Retrieve the other entries, such as <code>TEXT_ASSET_AUTOMATION</code>, and include them in the update so you do not clear them by accident.</p>
+
+<p>Google's post gave the opt-out steps for the API. It does not walk through the equivalent screen in the Google Ads UI or Editor. If you build campaigns there, check the asset settings during setup, and confirm the image extraction setting before you publish.</p>
+
+<p>Google also said that if you do want image extraction, no action is needed. Whether to keep it on is a judgement call for each business, and it depends on how good your landing page images are.</p>
+
+<h2>What we don't know</h2>
+
+<p>Google's post does not give performance data for image extraction, so we can't say whether it will help or hurt results for your account. Treat it like any change to a live campaign: note the launch date, change one thing at a time where you can, and give the campaign room to settle. If you are working through that, our post on the <a href="https://aikonx.com.au/blog/google-ads-smart-bidding-learning-status-7-days/">Smart Bidding Learning status</a> covers what Google says about new and changed campaigns.</p>
+
+<h2>FAQs</h2>
+
+<h3>Is image extraction on by default for all Performance Max campaigns?</h3>
+
+<p>No. Google says it is on by default for newly created Performance Max campaigns from 4 December 2026. Existing campaigns keep their current configurations.</p>
+
+<h3>Does turning off Dynamic Image Extensions at account level stop it?</h3>
+
+<p>Not for new campaigns. Google says the new campaign-level default applies even when Dynamic Image Extensions are disabled at the account level.</p>
+
+<h3>What does image extraction do?</h3>
+
+<p>Google says its AI scans the landing pages you provide for high-resolution images to enrich creative assets and expand reach across Search, YouTube, Display, Discover, Gmail and Maps.</p>
+
+<h3>How do I turn it off on a new campaign?</h3>
+
+<p>In the API, set <code>GENERATE_IMAGE_EXTRACTION</code> to <code>OPTED_OUT</code> in the campaign's <code>asset_automation_settings</code>. Google's post does not describe the UI or Editor steps, so check the asset settings in those tools when you create a campaign.</p>
+
+<h3>Can I change it on an existing campaign?</h3>
+
+<p>Yes, in the API. Google says to send a campaign update targeting <code>asset_automation_settings</code>, and to include your other automation entries because the update replaces the whole array.</p>
+
+<h3>Do I need to own the images on my landing pages?</h3>
+
+<p>Google's post says to confirm you own the legal rights or permissions to the images on your landing pages and allow Google to use them for commercial and advertising purposes.</p>
+
+<h2>Talk to us about your Performance Max setup</h2>
+
+<p>If you manage new Performance Max campaigns and want the settings, landing pages and reporting checked before they go live, <a href="https://aikonx.com.au/contact/">get in touch</a>. We will tell you what we find, including what we can't confirm.</p>
+
+<h2>Sources</h2>
+
+<ul class="tg-src">
+<li>Google Ads Developer Blog, "Upcoming changes to image extraction in Performance Max campaigns starting December 4, 2026", 21 October 2026: <a href="https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in" target="_blank" rel="noopener">https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in</a></li>
+</ul>
+
+<div class="post-back"><a href="/blog/">&larr; Back to all articles</a></div>
+</article></main>
+
+<footer class="footer"><div class="footer__top"><div><div class="footer__brand"><img src="/assets/images/logo-508.webp" alt="AIkonX" width="290" height="116" loading="lazy"></div><p class="footer__tag">Full-funnel digital marketing that turns ad spend into predictable, measurable growth.</p></div><nav class="footer__col" aria-label="Company"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a></nav><nav class="footer__col" aria-label="Services"><h3>Services</h3><a href="/#services">Paid Search</a><a href="/#services">Paid Social</a><a href="/#services">SEO &amp; Content</a><a href="/#services">Analytics &amp; CRO</a></nav><div class="footer__col"><h3>Get in touch</h3><p class="footer__contact">22 Kings Place<br>South Melbourne VIC 3205, Australia</p><a href="mailto:hello@aikonx.com.au">hello@aikonx.com.au</a><a href="tel:+61370581446">+61 3 7058 1446</a></div></div><div class="footer__bottom"><p class="footer__copy">&copy; 2026 AIkonX. All rights reserved.</p><div class="footer__legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a></div></div></footer><script src="/pages.js"></script></body></html>
