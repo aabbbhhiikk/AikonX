@@ -12,7 +12,8 @@ const ICONS = {
   chart: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
   users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M18.2 14.4c1.9.8 3 2.6 3 5.6"/>',
   book: '<path d="M5 4h14v16H5z"/><path d="M9 8.5h6M9 12.5h6"/>',
-  shield: '<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/>'
+  shield: '<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/>'
 };
 const ALL = ['/services/', 'View all services'];
 
@@ -32,6 +33,7 @@ export const MENUS = [
     f: { tag: 'Free', title: 'Ad account audit', text: 'We review your Google, Microsoft and social ad accounts and show where budget is leaking.', href: '/contact/', cta: 'Get my free audit' }, all: ALL },
   { id: 'ux', label: 'UX &amp; AI Services',
     groups: [
+      { t: 'AI Services', i: 'spark', l: [['AI Agency', '/services/ai-automation/']] },
       { t: 'Website Design', i: 'cursor', l: [['Website Design &amp; Development', '/services/web-design/']] },
       { t: 'UX &amp; Conversion', i: 'funnel', l: [['UX &amp; UI Design', '/services/ux-ui-design/'], ['Conversion Rate Optimisation', '/services/conversion-rate-optimization/'], ['Landing Pages &amp; Funnels', '/services/landing-pages/']] },
       { t: 'Analytics &amp; Audits', i: 'chart', l: [['Analytics &amp; Tracking Setup', '/services/analytics-tracking/'], ['Attribution &amp; Reporting', '/services/attribution-reporting/'], ['Marketing Audits', '/services/marketing-audits/']] }
