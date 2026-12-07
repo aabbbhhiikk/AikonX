@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aikonx.com.au/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url><loc>https://aikonx.com.au/services/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://aikonx.com.au/services/seo/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aikonx.com.au/services/seo/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/ai-search-optimization/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/local-seo/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/content-marketing/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://aikonx.com.au/services/google-ads/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aikonx.com.au/services/google-ads/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/paid-social/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/display-remarketing/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/local-services-ads/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -24,7 +24,7 @@
   <url><loc>https://aikonx.com.au/services/call-tracking/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/attribution-reporting/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/services/marketing-audits/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://aikonx.com.au/industries/tradies/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aikonx.com.au/industries/tradies/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://aikonx.com.au/blog/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/performance-max-image-extraction-default/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/search-console-ai-clicks-query-groups/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
@@ -41,9 +41,9 @@
   <url><loc>https://aikonx.com.au/blog/search-console-api-branded-multimodal-filters/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/call-tracking-explained/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/hipages-alternatives-for-tradies/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
-  <url><loc>https://aikonx.com.au/blog/get-cited-in-google-ai-overviews/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://aikonx.com.au/blog/get-cited-in-google-ai-overviews/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/what-is-vibe-marketing/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
-  <url><loc>https://aikonx.com.au/blog/seo-for-tradies/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://aikonx.com.au/blog/seo-for-tradies/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/generative-engine-optimisation/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/google-ads-for-tradies/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://aikonx.com.au/blog/brand-ai-overviews-right-column/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
