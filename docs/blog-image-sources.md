@@ -30,6 +30,5 @@ All images are CC0 or Public Domain Mark, found via Openverse. Files are in publ
 | seo-for-plumbers | pd-seo-plumbers | CapeHatterasNPS | PDM | https://www.flickr.com/photos/106602675@N05/52045944460 |
 | seo-for-tradies | pd-seo-tradies | whatsthatpicture | PDM | https://www.flickr.com/photos/24469639@N00/6631186033 |
 | what-is-vibe-marketing | pd-vibe-marketing | whatsthatpicture | PDM | https://www.flickr.com/photos/24469639@N00/5188128510 |
-| /blog/ banner | pd-blog-index | Negative Space | CC0 | https://stocksnap.io/photo/notebook-pen-2H0QPGDVGZ |
 
-Notes: Buffett post untouched. Posts in open PRs (#645, #646, #810, #807, #649, #640) still need the same treatment. Alt text was written from search terms and source titles and should be reviewed. Unused duplicate -1920 files exist for deepseek, ai-visibility-audit, call-tracking and generative-engine.
+Notes: Exception: the /blog/ page hero stays the AI-generated AIkonX beaver (blog-hero-beaver-cut-*), like the owner-supplied Buffett post image. Future image work must leave both alone. The unused pd-blog-index-880/1024 files from the reverted banner can be deleted once confirmed unreferenced. Buffett post untouched. Posts in open PRs (#645, #646, #810, #807, #649, #640) still need the same treatment. Alt text was written from search terms and source titles and should be reviewed. Unused duplicate -1920 files exist for deepseek, ai-visibility-audit, call-tracking and generative-engine.
