@@ -22,8 +22,10 @@
 
     function trigger(it) { return it.querySelector('.sx-link'); }
     function isOpen(it) { return it.classList.contains('is-open'); }
-    function setOpen(it, on) {
+    function setOpen(it, on, dismiss) {
       clearTimeout(it._t);
+      if (on) it.classList.remove('is-dismissed');
+      else if (dismiss) it.classList.add('is-dismissed');
       it.classList.toggle('is-open', on);
       trigger(it).setAttribute('aria-expanded', String(on));
     }
@@ -44,7 +46,7 @@
     items.forEach(function (it) {
       var btn = trigger(it);
       btn.addEventListener('click', function () {
-        if (isOpen(it)) setOpen(it, false); else openOnly(it);
+        if (isOpen(it)) setOpen(it, false, true); else openOnly(it);
       });
       /* Hover is optional: the same panels also open by click/tap/keyboard.
          The close delay lets the pointer travel diagonally into the panel. */
@@ -55,11 +57,21 @@
         if (!desktop.matches || !canHover.matches) return;
         clearTimeout(it._t);
         it._t = setTimeout(function () { setOpen(it, false); }, 250);
+        if (!it.contains(document.activeElement)) it.classList.remove('is-dismissed');
       });
       var close = it.querySelector('.sx-close');
-      if (close) close.addEventListener('click', function () { setOpen(it, false); btn.focus(); });
+      if (close) close.addEventListener('click', function () { setOpen(it, false, true); btn.focus(); });
+      /* Keyboard focus (focus-visible) opens the panel on desktop so its links are reachable by Tab. */
+      it.addEventListener('focusin', function () {
+        if (!desktop.matches || isOpen(it) || it.classList.contains('is-dismissed')) return;
+        var ok = false;
+        try { ok = !!document.activeElement.matches(':focus-visible'); } catch (x) {}
+        if (ok) openOnly(it);
+      });
       it.addEventListener('focusout', function (e) {
-        if (desktop.matches && isOpen(it) && e.relatedTarget && !it.contains(e.relatedTarget)) setOpen(it, false);
+        if (e.relatedTarget && it.contains(e.relatedTarget)) return;
+        it.classList.remove('is-dismissed');
+        if (desktop.matches && isOpen(it) && e.relatedTarget) setOpen(it, false);
       });
     });
 
@@ -74,9 +86,10 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' && e.key !== 'Esc') return;
-      var open = items.filter(isOpen)[0];
+      var open = items.filter(isOpen)[0] ||
+        (desktop.matches ? items.filter(function (it) { return it.contains(document.activeElement); })[0] : null);
       if (open) {
-        setOpen(open, false);
+        setOpen(open, false, true);
         trigger(open).focus();
         e.stopPropagation();
         return;
