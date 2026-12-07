@@ -109,4 +109,19 @@ body .pagehero{padding-top:calc(var(--sx-h) + clamp(40px,6vw,80px))}
 .sx-actions .sx-btn{width:100%}
 .sx-m-phone{display:block;text-align:center;font-weight:600;color:#0a0a0a;padding:10px 0}
 }
+/* Desktop pointer + keyboard: panels also open from CSS alone (hover / focus-within), so they do not depend on JS timing or a cached script.
+   .is-dismissed (set by nav-toggle.js on Escape / Close / click-to-close) keeps a just-closed panel shut while focus or the pointer is still inside. */
+@media(min-width:1024px){
+.sx-mega::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+.sx-item--mega:hover>.sx-mega{opacity:1;visibility:visible;transform:none}
+.sx-item--mega:hover .sx-caret{transform:rotate(180deg)}
+}
+@media(min-width:1024px){
+.sx-item--mega:focus-within>.sx-mega{opacity:1;visibility:visible;transform:none}
+.sx-item--mega:focus-within .sx-caret{transform:rotate(180deg)}
+.sx-item--mega.is-dismissed>.sx-mega{opacity:0;visibility:hidden;transform:translateY(8px)}
+.sx-item--mega.is-dismissed .sx-caret{transform:none}
+}
 @media(prefers-reduced-motion:reduce){.sx-wrap *{transition:none!important}}

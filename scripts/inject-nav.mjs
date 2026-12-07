@@ -7,7 +7,7 @@ import { renderNav } from './nav-menu.mjs';
 
 const DIST = process.argv[2] || 'dist';
 const NAV = renderNav();
-const CSS_LINK = '<link rel="stylesheet" href="/site-nav.css?v=2">';
+const CSS_LINK = '<link rel="stylesheet" href="/site-nav.css?v=3">';
 const FOOTER_LINKS = {
   'Paid Search': '/services/google-ads/',
   'Paid Social': '/services/paid-social/',
@@ -59,7 +59,7 @@ for (const file of walk(DIST)) {
   html = html.replace('</head>', CSS_LINK + '</head>');
   // The old JS-built menu (site-nav.js) is replaced by nav-toggle.js (open/close only).
   html = html.replace(/<script src="\/site-nav\.js[^"]*"><\/script>\s*/g, '');
-  html = html.replace(/<\/body>/, '<script src="/nav-toggle.js?v=1" defer></script></body>');
+  html = html.replace(/<\/body>/, '<script src="/nav-toggle.js?v=2" defer></script></body>');
 
   // Footer "Services" column: link each item to its service page.
   html = html.replace(/<(nav|div) class="footer__col"[^>]*>\s*<h3>Services<\/h3>[\s\S]*?<\/\1>/, (col) => {
