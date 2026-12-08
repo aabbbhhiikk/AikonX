@@ -1,6 +1,6 @@
 # GA4 generate_lead tracking (G-3HVLTC1R3P)
 
-PR notes. No URL, copy or layout changes. Consent behaviour is unchanged in this PR (owner decision pending, see below).
+PR notes. No URL, copy or layout changes. Consent: the owner chose the Consent Mode v2 cookieless ping (see below).
 
 ## Cause of 0 lead events (8 Nov - 7 Dec)
 - `public/analytics.js` sets Consent Mode v2 with `analytics_storage` denied by default; it is only granted after the visitor clicks Accept.
@@ -28,9 +28,10 @@ Event parameters: form_id, form_name, form_location, form_page, page_location, l
 budget_band values: under_1500, 1500_3000, 3000_6000, 6000_plus. Other service pages were not found to contain a `.contact-form` in the files I read; I read only the pages listed above.
 
 ## Consent decision (owner)
-- Option A: keep consent-gated firing (current). GA4 will keep under-counting leads: only visitors who click Accept are counted.
-- Option B: send generate_lead as a Consent Mode v2 cookieless ping when analytics is denied (identifiers only, no personal data).
-- Not implemented here; waiting for the owner's answer on the card.
+- Owner chose: send generate_lead as a Consent Mode v2 cookieless ping when analytics is denied (identifiers only, no personal data).
+- Implemented: the `consented()` check was removed from the generate_lead call in `contact-form.js` and `audit-popup.js`. `analytics.js` is untouched, so analytics_storage stays denied until Accept; gtag then sends cookieless pings. Google may model rather than fully attribute these hits, so denied-consent leads may show with limited source/medium detail.
+- The separate Dapem measurement (`enquiry_submitted`) stays consent-gated.
+- Suggest the owner check the cookie banner/privacy wording still matches this.
 
 ## Redirects and UTMs
 netlify.toml and public/_redirects use `:splat`; public/.htaccess uses `$1` with RewriteRule, which keeps the query string by default. From source, query strings should survive http/www -> https non-www. I could not read live response headers with my tools, so a live check of the four URL variants (with and without trailing slash, http://) is still to be done by curl -sIL.
@@ -41,6 +42,6 @@ netlify.toml and public/_redirects use `:splat`; public/.htaccess uses `$1` with
 
 ## Owner: test steps
 1. Open https://aikonx.com.au/contact/?utm_source=linkedin&utm_medium=social&utm_campaign=li-leads-dec26&utm_content=test
-2. Click Accept analytics on the cookie banner.
+2. Click Accept analytics on the cookie banner (needed for reliable linkedin / social attribution; a declined visitor still sends a cookieless lead ping).
 3. Submit one test enquiry with a budget selected.
 4. In GA4 DebugView or Realtime, check source linkedin, medium social and a generate_lead event with budget_band.
