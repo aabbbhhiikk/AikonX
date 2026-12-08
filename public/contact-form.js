@@ -58,6 +58,8 @@
     p.budget_band = (b && b.value) || '';
     p.landing_page = landingPage();
     p.branch = branchFor(p.landing_page);
+    /* Explicit page_location: origin + path + query (keeps utm_*), never the hash. */
+    p.page_location = (location.origin || '') + location.pathname + (location.search || '');
     return p;
   }
   function clearErrors() {
