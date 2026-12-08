@@ -33,7 +33,7 @@ export const MENUS = [
     f: { tag: 'Free', title: 'Ad account audit', text: 'We review your Google, Microsoft and social ad accounts and show where budget is leaking.', href: '/contact/', cta: 'Get my free audit' }, all: ALL },
   { id: 'ux', label: 'UX &amp; AI Services',
     groups: [
-      { t: 'Website Design', i: 'cursor', l: [['Website Design &amp; Development', '/services/web-design/']] },
+      { t: 'Website Design', i: 'cursor', l: [['Website Design &amp; Development', '/services/web-design/'], ['Website Redesign', '/services/website-redesign/']] },
       { t: 'UX &amp; Conversion', i: 'funnel', l: [['UX &amp; UI Design', '/services/ux-ui-design/'], ['Conversion Rate Optimisation', '/services/conversion-rate-optimization/'], ['Landing Pages &amp; Funnels', '/services/landing-pages/']] },
       { t: 'Analytics &amp; Audits', i: 'chart', l: [['Analytics &amp; Tracking Setup', '/services/analytics-tracking/'], ['Attribution &amp; Reporting', '/services/attribution-reporting/'], ['Marketing Audits', '/services/marketing-audits/']] }
     ],
