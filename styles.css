@@ -985,6 +985,9 @@ body.is-ready .nav{ opacity:1; }
 
 /* Melbourne section: two columns on desktop, stacked below 1024px */
 .melbourne__body .section__intro:first-child{ margin-top:0; }
+/* Contact detail block: final paragraph (address, phone, demo link), same words */
+.melbourne__body .section__intro:last-child{ margin-top:28px; padding:18px 0 18px 20px; border-left:3px solid #006cd2; background:#eef4fb; color:#1a1a1a; }
+.melbourne__body .section__intro:last-child a{ color:#006cd2; font-weight:500; }
 @media (min-width:1024px){
   .melbourne{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(40px, 6vw, 96px); align-items:start; }
   .melbourne__lead .section__title{ max-width:16ch; }

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { TestimonialsColumn, type Testimonial } from "@/components/ui/testimonials-columns-1";
 
 // Avatar colours — distinct hues for each testimonial person.
@@ -26,6 +26,15 @@ const testimonials: Testimonial[] = [
 ];
 
 export function Testimonials() {
+  const reduce = useReducedMotion();
+  const col = (delay: number) => reduce
+    ? {}
+    : {
+        initial: { opacity: 0, y: 20 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true },
+        transition: { duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] as const },
+      };
   return (
     <div className="relative mx-auto w-full max-w-[1680px]">
       <motion.div
@@ -39,9 +48,15 @@ export function Testimonials() {
         <p className="mt-5 opacity-75">See what our customers have to say about us.</p>
       </motion.div>
       <div className="testimonials-stream flex justify-center gap-6 mt-10 max-h-[740px] overflow-hidden">
-        <TestimonialsColumn testimonials={testimonials.slice(0, 3)} className="min-w-0 flex-1" duration={15} />
-        <TestimonialsColumn testimonials={testimonials.slice(3, 6)} className="min-w-0 flex-1 hidden md:block" duration={19} />
-        <TestimonialsColumn testimonials={testimonials.slice(6, 9)} className="min-w-0 flex-1 hidden lg:block" duration={17} />
+        <motion.div className="min-w-0 flex-1" {...col(0.1)}>
+          <TestimonialsColumn testimonials={testimonials.slice(0, 3)} duration={15} />
+        </motion.div>
+        <motion.div className="min-w-0 flex-1 hidden md:block" {...col(0.18)}>
+          <TestimonialsColumn testimonials={testimonials.slice(3, 6)} duration={19} />
+        </motion.div>
+        <motion.div className="min-w-0 flex-1 hidden lg:block" {...col(0.26)}>
+          <TestimonialsColumn testimonials={testimonials.slice(6, 9)} duration={17} />
+        </motion.div>
       </div>
     </div>
   );
