@@ -339,7 +339,12 @@ button{ font:inherit; border:0; cursor:pointer; }
   display:block;
   animation:type-rise .85s cubic-bezier(0.16,1,0.3,1) var(--d) backwards;
 }
-.headline__line{ white-space:nowrap; }
+.headline__line{ white-space:normal; }
+/* Desktop: cap the headline column so it wraps onto 2 lines clear of the beaver.
+   "Pays You Back." stays together via .headline__accent nowrap. */
+@media (min-width:821px){
+  .headline{ max-width:56vw; }
+}
 
 /* Mobile: allow headline line to wrap so it never overflows the viewport */
 @media (max-width:820px){
