@@ -231,6 +231,13 @@ button{ font:inherit; border:0; cursor:pointer; }
 .btn--light .btn__icon{ background:#0053a3; color:#fff; }
 .btn--light:hover .btn__icon{ background:#fff; color:#006cd2; }
 
+/* Hero primary button: green variant */
+.btn--hero-green{ background:#15803D; color:#fff; }
+.btn--hero-green::before{ background:#166534; }
+.btn--hero-green .btn__icon,
+.btn--hero-green:hover .btn__icon{ background:#14532D; color:#fff; }
+.btn--hero-green:focus-visible{ outline:3px solid #0a0a0a; outline-offset:3px; }
+
 .btn--ghost{
   padding:12px 26px;
   color:#006cd2;
