@@ -159,7 +159,7 @@
       .then(function (result) {
         if (result.accepted !== true || !result.eventId) throw new Error('The server did not confirm this request.');
         /* GA4 generate_lead once per confirmed receipt (consent-gated): identifiers only, no personal data. */
-        if (consent && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, landing_page: landing, branch: H.branchFor ? H.branchFor(landing) : '' });
+        if (consent && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, page_location: location.origin + location.pathname, landing_page: landing, branch: H.branchFor ? H.branchFor(landing) : '' });
         if (H.observe) H.observe(result.eventId, testId, 'audit-popup');
         done = true; form.hidden = true; success.hidden = false; success.focus();
       }).catch(function () {
