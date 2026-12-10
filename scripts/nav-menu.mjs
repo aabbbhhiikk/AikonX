@@ -62,11 +62,11 @@ function item(m) {
 
 export function renderNav() {
   return `<div class="sx-wrap" id="sx-wrap" data-sx-nav>` +
-    `<div class="sx-top"><div class="sx-top__in"><a class="sx-top__promo" href="/contact/"><span class="sx-top__label">Free marketing audit</span><strong>See where your ad spend is leaking</strong></a><div class="sx-top__right"><a class="sx-top__phone" href="${TEL}">${PHONE}</a></div></div></div>` +
+    `<div class="sx-top"><div class="sx-top__in"><a class="sx-top__promo" href="/contact/"><span class="sx-top__label">Free marketing audit</span><strong>See where your ad spend is leaking</strong></a><div class="sx-top__right"><a class="sx-top__phone" aria-label="Call AIkonX" href="${TEL}">${PHONE}</a></div></div></div>` +
     `<header class="sx-header"><div class="sx-header__in">` +
     `<a class="sx-logo" href="/" aria-label="AIkonX home"><img src="/assets/images/logo-slogan.svg" alt="AIkonX - Ready to Take Off" width="1764" height="532"></a>` +
     `<button class="sx-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sx-panel"><span></span><span></span><span></span></button>` +
     `<div class="sx-panel" id="sx-panel"><nav class="sx-nav" aria-label="Primary"><ul class="sx-nav__list">${MENUS.map(item).join('')}</ul></nav>` +
-    `<div class="sx-actions"><a class="sx-btn" href="/contact/"><span>Get a Proposal</span>${ARROW}</a><a class="sx-m-phone" href="${TEL}">${PHONE}</a></div></div>` +
+    `<div class="sx-actions"><a class="sx-btn" href="/contact/"><span>Get a Proposal</span>${ARROW}</a><a class="sx-m-phone" aria-label="Call AIkonX" href="${TEL}">${PHONE}</a></div></div>` +
     `</div></header></div>`;
 }
