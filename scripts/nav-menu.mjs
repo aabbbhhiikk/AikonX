@@ -44,7 +44,7 @@ export const MENUS = [
       { t: 'Resources', i: 'book', l: [['Free marketing audit', '/contact/'], ['Frequently asked questions', '/#faq'], ['All services', '/services/']] },
       { t: 'Legal', i: 'shield', l: [['Privacy policy', '/privacy/'], ['Terms of use', '/terms/']] }
     ],
-    f: { tag: "Let's talk", title: 'Ready to grow?', text: 'Tell us your goals and we will come back with a plan within two business days.', href: '/contact/', cta: 'Get a Proposal' }, all: null }
+    f: { tag: "Let's talk", title: 'Ready to grow?', text: 'Tell us your goals and we will come back with a plan within one business day.', href: '/contact/', cta: 'Get a Proposal' }, all: null }
 ];
 
 const ico = (n) => `<span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></span>`;
