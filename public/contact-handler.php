@@ -29,6 +29,10 @@ function aikxContact(array $post, array $server, array $config, callable $sendMa
         $name = trim((string)($post['name'] ?? ''));
         if (!$name || strlen($name) > 200 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254 || preg_match('/[\r\n]/', $email) || strlen($domainRaw) > 300 || strlen($message) > 5000)
             return [422, ['accepted' => false, 'error' => 'Please check your name, email and message.']];
+        /* Optional phone: empty is fine; digits, spaces, + - ( ) only, up to 30 characters. Never sent to analytics. */
+        $phone = trim((string)($post['phone'] ?? ''));
+        if (strlen($phone) > 30 || !preg_match('/^[0-9+\-() ]*$/D', $phone))
+            return [422, ['accepted' => false, 'error' => 'Please check your name, email and message.']];
     }
     /* Qualification fields: allowlisted values (code => label for the owner email). Missing = 'Not provided'; unknown = rejected. Any stray 'term_openness' value is ignored. */
     $budgets = ['under_1500' => 'Under $1,500', '1500_3000' => '$1,500–$3,000', '3000_6000' => '$3,000–$6,000', '6000_plus' => '$6,000+'];
@@ -62,7 +66,7 @@ function aikxContact(array $post, array $server, array $config, callable $sendMa
                 . "\nRole: " . $roles[$roleCode] . "\nAnnual revenue: " . ($revenueCode !== '' ? $revenues[$revenueCode] : 'Not provided')
                 . "\n\nLanding page: " . $landing . "\nReferrer: " . $referrer . "\nBranch: " . $branch;
         } else {
-            $body = "Name: " . $name . "\nEmail: " . $email . "\nDomain name: " . ($domain !== '' ? $domain : 'Not provided') . "\n\n" . $message;
+            $body = "Name: " . $name . "\nEmail: " . $email . "\nPhone: " . ($phone !== '' ? $phone : 'Not provided') . "\nDomain name: " . ($domain !== '' ? $domain : 'Not provided') . "\n\n" . $message;
             $body .= "\n\nMonthly budget: " . ($budgetCode !== '' ? $budgets[$budgetCode] : 'Not provided')
 
                 . "\nLanding page: " . $landing . "\nReferrer: " . $referrer . "\nBranch: " . $branch;

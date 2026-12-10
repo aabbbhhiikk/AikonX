@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const code=readFileSync(new URL('../public/contact-form.js',import.meta.url),'utf8');
+test('contact page has an optional phone field directly after the email field',()=>{const html=readFileSync(new URL('../public/contact/index.html',import.meta.url),'utf8');const m=html.match(/<input id="cf-phone"[^>]*>/);assert.ok(m);assert.match(m[0],/name="phone"/);assert.match(m[0],/type="tel"/);assert.match(m[0],/autocomplete="tel"/);assert.ok(!/required/.test(m[0]));assert.ok(html.includes('<label for="cf-phone">Phone (optional)</label>'));assert.ok(html.indexOf('id="cf-email-error"')<html.indexOf('id="cf-phone"')&&html.indexOf('id="cf-phone"')<html.indexOf('id="cf-domain"'));});
+test('contact-form.js never reads or sends the phone value to analytics',()=>{assert.ok(!/phone/i.test(code));});
 function fixture({accepted=true,consent='granted',formPresent=true,valid=true,dataset={},pathname='/contact/',honeypot='',fail=false,budget='1500_3000',stored=null,referrer='',invalidSelect=false,storageBroken=false,emailValue='visitor@example.test'}={}) {
   const events=[],requests=[],listeners={};
   const store={};if(stored)store.aikx_landing_page=stored;

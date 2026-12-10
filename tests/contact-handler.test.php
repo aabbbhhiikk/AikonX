@@ -99,6 +99,18 @@ try {
   $x=$au; $x['dapem_event_id']=$nid(0x39); $x['bot-field']='bot'; check(aikxContact($x,[],[],$send,$track,$dir)[1]['accepted']===false,'Audit honeypot is ignored');
   $x=$au; $x['dapem_event_id']=$nid(0x3a); $x['first_name']="Ada\r\nBcc: z@example.test"; $ab = count($abodies); aikxContact($x,[],[],$cap2,$track,$dir);
   check(!preg_match('/^Bcc:/m',$abodies[$ab]),'Audit names cannot inject headers');
+  /* Optional phone on the contact form */
+  $pb = count($bodies);
+  $p0 = $base; $p0['dapem_event_id']='00000000-0000-4000-a000-0000000000c0';
+  check(aikxContact($p0,[],[],$capture,$track,$dir)[1]['accepted'] && strpos($bodies[$pb],"Phone: Not provided\n")!==false,'Absent phone is accepted and shown as Not provided');
+  $p1 = $base; $p1['dapem_event_id']='00000000-0000-4000-a000-0000000000c1'; $p1['phone']='  +61 3 7058 1446  ';
+  check(aikxContact($p1,[],[],$capture,$track,$dir)[1]['accepted'] && strpos(end($bodies),"Email: test@example.test\nPhone: +61 3 7058 1446\nDomain name:")!==false,'Valid phone is trimmed and sits after the Email line');
+  check(!array_key_exists('phone',end($events)) && strpos(json_encode(end($events)),'7058')===false,'Tracking event contains no phone');
+  $pm = $mailCount;
+  foreach([str_repeat('1',31),'123abc456',"0400 000 000\r\nBcc: z@example.test",'12345.6789','<1234567>'] as $i=>$bad) { $x=$base; $x['dapem_event_id']='00000000-0000-4000-a000-0000000000d'.$i; $x['phone']=$bad; $r=aikxContact($x,[],[],$send,$track,$dir); check($r[0]===422 && $r[1]['accepted']===false,'Contact rejects invalid phone '.$i); }
+  check($mailCount===$pm,'Rejected phones send no mail');
+  $p30 = $base; $p30['dapem_event_id']='00000000-0000-4000-a000-0000000000c2'; $p30['phone']=str_repeat('1',30);
+  check(aikxContact($p30,[],[],$send,$track,$dir)[1]['accepted'],'A 30 character phone is accepted');
   echo "Sample enquiry email body:\n----\n".$qb."\n----\n";
   echo "Contact acceptance, consent, deduplication, collector retries and PII isolation pass.\n";
 } finally {
