@@ -58,6 +58,8 @@
     p.budget_band = (b && b.value) || '';
     p.landing_page = landingPage();
     p.branch = branchFor(p.landing_page);
+    /* Explicit page_location: origin + path + query (keeps utm_*), never the hash. */
+    p.page_location = (location.origin || '') + location.pathname + (location.search || '');
     return p;
   }
   function clearErrors() {
@@ -113,7 +115,8 @@
         return response.json();
       }).then(function (result) {
         if (result.accepted !== true || !result.eventId) throw new Error('The server did not confirm this enquiry.');
-        if (consented() && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams());
+        /* Owner decision: fire regardless of consent. With analytics_storage denied, Consent Mode v2 makes this a cookieless ping. */
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams());
         observe(result.eventId, testId);
         say('Thanks! We will be in touch within two business days.', true);
         form.reset(); submissionId = null;
