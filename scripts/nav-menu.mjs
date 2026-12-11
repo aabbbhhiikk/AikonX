@@ -21,7 +21,8 @@ export const MENUS = [
   { id: 'seo', label: 'AI Search &amp; SEO',
     groups: [
       { t: 'AI Search', i: 'search', l: [['AI Search Optimisation (AI SEO)', '/services/ai-search-optimization/']] },
-      { t: 'SEO', i: 'chart', l: [['SEO', '/services/seo/'], ['Local SEO', '/services/local-seo/'], ['Content Marketing', '/services/content-marketing/'], ['Email Marketing &amp; Lead Nurture', '/services/email-marketing/']] }
+      { t: 'SEO', i: 'chart', l: [['SEO', '/services/seo/'], ['Local SEO', '/services/local-seo/'], ['Content Marketing', '/services/content-marketing/'], ['Email Marketing &amp; Lead Nurture', '/services/email-marketing/']] },
+      { t: 'Pricing', i: 'book', l: [['SEO Packages &amp; Pricing', '/pricing/seo-packages/']] }
     ],
     f: { tag: 'Free', title: 'SEO &amp; AI visibility review', text: 'See where you rank in search, where AI assistants mention you, and what to fix first.', href: '/contact/', cta: 'Get my free review' }, all: ALL },
   { id: 'paid', label: 'Paid Search',
@@ -33,9 +34,10 @@ export const MENUS = [
     f: { tag: 'Free', title: 'Ad account audit', text: 'We review your Google, Microsoft and social ad accounts and show where budget is leaking.', href: '/contact/', cta: 'Get my free audit' }, all: ALL },
   { id: 'ux', label: 'UX &amp; AI Services',
     groups: [
-      { t: 'Website Design', i: 'cursor', l: [['Website Design &amp; Development', '/services/web-design/'], ['Website Redesign', '/services/website-redesign/']] },
+      { t: 'Website Design', i: 'cursor', l: [['Website Design &amp; Development', '/services/web-design/'], ['Website Redesign', '/services/website-redesign/'], ['Website Cost Guide', '/services/web-design/pricing/']] },
       { t: 'UX &amp; Conversion', i: 'funnel', l: [['UX &amp; UI Design', '/services/ux-ui-design/'], ['Conversion Rate Optimisation', '/services/conversion-rate-optimization/'], ['Landing Pages &amp; Funnels', '/services/landing-pages/']] },
-      { t: 'Analytics &amp; Audits', i: 'chart', l: [['Analytics &amp; Tracking Setup', '/services/analytics-tracking/'], ['Attribution &amp; Reporting', '/services/attribution-reporting/'], ['Marketing Audits', '/services/marketing-audits/']] }
+      { t: 'Analytics &amp; Audits', i: 'chart', l: [['Analytics &amp; Tracking Setup', '/services/analytics-tracking/'], ['Attribution &amp; Reporting', '/services/attribution-reporting/'], ['Marketing Audits', '/services/marketing-audits/']] },
+      { t: 'AI Services', i: 'spark', l: [['AI Automation', '/services/ai-automation/']] }
     ],
     f: { tag: 'Free', title: 'Conversion review', text: 'We look at your site, tracking and funnel and show where visitors drop off.', href: '/contact/', cta: 'Get my free review' }, all: ALL },
   { id: 'about', label: 'About',
