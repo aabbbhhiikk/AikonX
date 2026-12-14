@@ -16,6 +16,13 @@
     { id: 'ap-phone', err: 'ap-phone-error', msg: 'Please enter a valid phone number (6 to 20 digits, spaces, +, -, brackets).', ok: function (v) { return /^[0-9+\-() ]{6,20}$/.test(v) && /\d{4}/.test(v.replace(/\D/g, '')); } },
     { id: 'ap-role', err: 'ap-role-error', msg: 'Please choose what best describes you.', ok: function (v) { return v.length > 0; } }
   ];
+  var starter = null;
+  function startParams() {
+    var p = { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, page_path: location.pathname };
+    var s = H.queryService ? H.queryService() : '';
+    if (s) p.service = s;
+    return p;
+  }
   function req() { return ' <span class="ap__req" aria-hidden="true">*</span>'; }
   function build() {
     root = document.createElement('div');
@@ -62,6 +69,7 @@
       if ((t === root && root._down) || (t.closest && (t.closest('[data-ap-close]') || t.closest('.ap__close')))) close();
     });
     form.addEventListener('submit', onSubmit);
+    starter = H.watchStart ? H.watchStart(form, startParams) : null;
     form.addEventListener('input', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('aria-invalid') === 'true') clearOne(t); });
     form.addEventListener('change', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('aria-invalid') === 'true' && t.value) clearOne(t); });
   }
@@ -150,13 +158,14 @@
     data.referrer_page = H.referrerPage ? H.referrerPage() : '';
     data.branch = H.branchFor ? H.branchFor(landing) : '';
     data.form_name = 'audit-popup';
+    if (H.queryService && H.queryService()) data.service = H.queryService();
     submitBtn.disabled = true; submitLabel.textContent = 'Sending...'; note.hidden = true;
     H.send(data, 'New free audit request from ' + location.pathname + ' – AIkonX website')
       .then(function () {
         /* GA4 generate_lead once per confirmed receipt (consent-gated): identifiers only, no personal data. */
-        if (consent && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, landing_page: landing, branch: H.branchFor ? H.branchFor(landing) : '' });
+        if (H.track) { var lp = startParams(); lp.landing_page = landing; lp.branch = H.branchFor ? H.branchFor(landing) : ''; H.track('generate_lead', lp); }
         if (H.observe) H.observe(submissionId, testId, 'audit-popup');
-        done = true; form.hidden = true; success.hidden = false; success.focus();
+        done = true; if (starter) starter.reset(); form.hidden = true; success.hidden = false; success.focus();
       }).catch(function () {
         note.textContent = 'Sorry, that did not send. Please email hello@aikonx.com.au or call +61 3 7058 1446.';
         note.hidden = false;

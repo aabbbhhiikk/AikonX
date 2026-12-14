@@ -5,7 +5,7 @@
   var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   /* Shared by every form: builds the Web3Forms payload and resolves only when Web3Forms reports success. */
   function sendToWeb3Forms(fields, subject) {
-    var payload = { access_key: WEB3FORMS_KEY, subject: subject, from_name: 'AIkonX website', botcheck: false, page: location.pathname, source_url: location.href };
+    var payload = { access_key: WEB3FORMS_KEY, subject: (isTest() ? 'TEST: ' : '') + subject, from_name: 'AIkonX website', botcheck: false, page: location.pathname, source_url: location.href };
     Object.keys(fields).forEach(function (k) { if (k !== 'bot-field' && fields[k] !== '' && fields[k] != null) payload[k] = fields[k]; });
     return fetch(WEB3FORMS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
@@ -62,7 +62,31 @@
     return '';
   }
   /* Shared with /audit-popup.js so the homepage popup reuses the same consent, landing-page and tracking helpers. */
-  window.aikxContactForm = { send: sendToWeb3Forms, formFields: formFields, consented: consented, observe: observe, landingPage: landingPage, referrerPage: referrerPage, branchFor: branchFor };
+  /* Test enquiries: a #dapem-test or test=1 hash marks both GA4 events and prefixes the email subject with TEST. */
+  function isTest() { try { return /dapem-test|test=1/.test(location.hash || ''); } catch (e) { return false; } }
+  /* Service passed through ?service= (contact page, homepage, popup). Slug characters only. */
+  function queryService() {
+    try { var v = new URLSearchParams(location.search || '').get('service') || ''; return /^[a-z0-9_-]{1,60}$/i.test(v) ? v : ''; } catch (e) { return ''; }
+  }
+  /* One place that sends GA4 events: only with analytics consent, always beacon transport, full page URL, test marker. */
+  function track(name, params) {
+    if (!consented() || typeof window.gtag !== 'function') return false;
+    params = params || {};
+    params.page_location = location.href;
+    params.transport_type = 'beacon';
+    if (isTest()) params.test_enquiry = true;
+    window.gtag('event', name, params);
+    return true;
+  }
+  /* form_start: once per form instance per page view, on first focusin or input. The flag is only set when the event was actually sent (so accepting analytics mid-session still counts) and is cleared after a successful submit. */
+  function watchStart(form, paramsFn) {
+    var fired = false;
+    function go() { if (!fired && track('form_start', paramsFn())) fired = true; }
+    form.addEventListener('focusin', go);
+    form.addEventListener('input', go);
+    return { reset: function () { fired = false; } };
+  }
+  window.aikxContactForm = { track: track, watchStart: watchStart, isTest: isTest, queryService: queryService, send: sendToWeb3Forms, formFields: formFields, consented: consented, observe: observe, landingPage: landingPage, referrerPage: referrerPage, branchFor: branchFor };
   function emailBad(el) { return !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(el.value || '').trim()); }
   /* Every .contact-form on the page is initialised (contact page, homepage, service-page inline forms). */
   function d0(f) { return f.dataset || {}; }
@@ -73,11 +97,26 @@
   var idle = label ? label.textContent : '';
   var submissionId = null;
   var inFlight = false;
+  var qs = queryService();
+  /* Hidden service and source_url fields carry the ?service= value and the full page URL. */
+  var svcField = form.querySelector('[name="service"]');
+  if (qs && svcField && !svcField.value) svcField.value = qs;
+  var srcField = form.querySelector('[name="source_url"]');
+  if (srcField && location.href) srcField.value = location.href;
+  function serviceValue() { return (form.dataset && form.dataset.service) || qs || ''; }
+  function startParams() {
+    var d = form.dataset || {};
+    var p = { form_id: d.formId || 'contact_page', form_name: d.formName || 'contact', form_location: d.formLocation || 'contact_page', form_page: location.pathname, page_path: location.pathname };
+    if (serviceValue()) p.service = serviceValue();
+    return p;
+  }
+  var starter = watchStart(form, startParams);
   /* GA4 lead parameters: identifiers only, never name, email, domain or message. */
   function leadParams() {
     var d = form.dataset || {};
     var p = { form_id: d.formId || 'contact_page', form_name: d.formName || 'contact', form_location: d.formLocation || 'contact_page', form_page: location.pathname };
-    if (d.service) { p.service = d.service; p.page_path = location.pathname; }
+    p.page_path = location.pathname;
+    if (serviceValue()) p.service = serviceValue();
     var b = form.querySelector('[name="budget_band"]');
     p.budget_band = (b && b.value) || '';
     p.landing_page = landingPage();
@@ -124,16 +163,16 @@
     data.landing_page = landingPage();
     data.referrer_page = referrerPage();
     data.branch = branchFor(landingPage());
-    if (d0(form).service) data.service = d0(form).service;
+    if (serviceValue()) data.service = serviceValue();
     if (btn) btn.disabled = true;
     if (label) label.textContent = 'Sending...';
     if (note) note.hidden = true;
     sendToWeb3Forms(data, 'New enquiry from ' + location.pathname + ' – AIkonX website')
       .then(function () {
-        if (consented() && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams());
+        track('generate_lead', leadParams());
         observe(submissionId, testId);
         say('Thanks! We will be in touch within two business days.', true);
-        form.reset(); submissionId = null;
+        form.reset(); submissionId = null; starter.reset();
       }).catch(function () {
         say('Sorry, that did not send. Please email hello@aikonx.com.au or call +61 3 7058 1446.', false);
       }).then(function () { inFlight = false; if (btn) btn.disabled = false; if (label) label.textContent = idle; });
