@@ -1,5 +1,28 @@
-/* Only a positive JSON receipt from the enquiry backend counts as success. */
+/* Only a positive JSON reply (success: true) from Web3Forms counts as success. */
 (function () {
+  /* The single place the Web3Forms access key lives. It is a public key, safe in front-end code. */
+  var WEB3FORMS_KEY = '0692a19f-71e5-4121-ad5b-36249d82110d';
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  /* Shared by every form: builds the Web3Forms payload and resolves only when Web3Forms reports success. */
+  function sendToWeb3Forms(fields, subject) {
+    var payload = { access_key: WEB3FORMS_KEY, subject: subject, from_name: 'AIkonX website', botcheck: false, page: location.pathname, source_url: location.href };
+    Object.keys(fields).forEach(function (k) { if (k !== 'bot-field' && fields[k] !== '' && fields[k] != null) payload[k] = fields[k]; });
+    return fetch(WEB3FORMS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (result) { if (!result || result.success !== true) throw new Error('Web3Forms did not confirm this submission.'); return result; });
+  }
+  /* Reads a form into plain fields; selects send their readable label rather than the code. */
+  function formFields(form) {
+    var out = {};
+    var entries = Array.from(new FormData(form));
+    for (var n = 0; n < entries.length; n++) if (typeof entries[n][1] === 'string') out[entries[n][0]] = entries[n][1].trim();
+    var sels = form.querySelectorAll('select');
+    for (var i = 0; i < sels.length; i++) {
+      var s = sels[i], o = s.options && s.options[s.selectedIndex];
+      if (s.name && s.value && o) out[s.name] = o.textContent.trim();
+    }
+    return out;
+  }
   var DAPEM_SRC = 'https://dapem.toolsforscale.com/api/measurement/client/ff4f8cf5cd9d86cdf1655d586304859b588d92a921576354.js';
   function consented() { try { return localStorage.getItem('aikx_cookie_consent') === 'granted'; } catch (e) { return false; } }
   function observe(id, testId, formId) {
@@ -39,9 +62,10 @@
     return '';
   }
   /* Shared with /audit-popup.js so the homepage popup reuses the same consent, landing-page and tracking helpers. */
-  window.aikxContactForm = { consented: consented, observe: observe, landingPage: landingPage, referrerPage: referrerPage, branchFor: branchFor };
+  window.aikxContactForm = { send: sendToWeb3Forms, formFields: formFields, consented: consented, observe: observe, landingPage: landingPage, referrerPage: referrerPage, branchFor: branchFor };
   function emailBad(el) { return !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(el.value || '').trim()); }
   /* Every .contact-form on the page is initialised (contact page, homepage, service-page inline forms). */
+  function d0(f) { return f.dataset || {}; }
   function initForm(form) {
   var note = form.querySelector('.contact-form__note');
   var btn = form.querySelector('button[type="submit"]');
@@ -95,26 +119,19 @@
     clearErrors();
     inFlight = true;
     submissionId = submissionId || crypto.randomUUID();
-    var data = new URLSearchParams(new FormData(form));
+    var data = formFields(form);
     var testId = new URLSearchParams(location.hash.slice(1)).get('dapem-test');
-    data.set('landing_page', landingPage());
-    data.set('referrer_page', referrerPage());
-    data.set('branch', branchFor(landingPage()));
-    data.set('dapem_event_id', submissionId);
-    data.set('dapem_path', location.pathname);
-    data.set('dapem_analytics_consent', consented() ? 'granted' : 'denied');
-    if (testId && /^[a-f0-9-]{36}$/i.test(testId)) data.set('dapem_test_id', testId);
+    data.landing_page = landingPage();
+    data.referrer_page = referrerPage();
+    data.branch = branchFor(landingPage());
+    if (d0(form).service) data.service = d0(form).service;
     if (btn) btn.disabled = true;
     if (label) label.textContent = 'Sending...';
     if (note) note.hidden = true;
-    fetch('/contact-submit.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: data.toString() })
-      .then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      }).then(function (result) {
-        if (result.accepted !== true || !result.eventId) throw new Error('The server did not confirm this enquiry.');
+    sendToWeb3Forms(data, 'New enquiry from ' + location.pathname + ' – AIkonX website')
+      .then(function () {
         if (consented() && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams());
-        observe(result.eventId, testId);
+        observe(submissionId, testId);
         say('Thanks! We will be in touch within two business days.', true);
         form.reset(); submissionId = null;
       }).catch(function () {
