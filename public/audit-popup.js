@@ -1,6 +1,6 @@
 /* Homepage "Get your free audit" popup. The hero link points to /contact/ so it works without JavaScript;
    this script intercepts the click, builds the dialog on first use (nothing is added to the page until then)
-   and posts to the same /contact-submit.php endpoint as the contact form (form-name=audit-popup).
+   and sends to Web3Forms through the shared helper in /contact-form.js (form-name=audit-popup).
    Load after /contact-form.js, which exposes window.aikxContactForm (consent, landing page, tracking helpers). */
 (function () {
   var trigger = document.querySelector('[data-audit-popup]');
@@ -31,7 +31,7 @@
         '<figcaption><strong>Lachlan Mitchell</strong><span>Marketing Manager, Physio Clinic</span></figcaption></figure>' +
       '</div>' +
       '<div class="ap__main">' +
-      '<form class="ap__form" method="POST" action="/contact-submit.php" novalidate>' +
+      '<form class="ap__form" method="POST" novalidate>' +
         '<input type="hidden" name="form-name" value="audit-popup">' +
         '<input type="hidden" name="page" value="Homepage audit popup">' +
         '<input type="hidden" name="source_url" value="https://aikonx.com.au/">' +
@@ -142,25 +142,20 @@
     if (firstBad) { firstBad.focus(); return; }
     inFlight = true;
     submissionId = submissionId || crypto.randomUUID();
-    var data = new URLSearchParams(new FormData(form));
+    var data = H.formFields(form);
     var testId = new URLSearchParams(location.hash.slice(1)).get('dapem-test');
     var landing = H.landingPage ? H.landingPage() : location.pathname;
     var consent = H.consented ? H.consented() : false;
-    data.set('landing_page', landing);
-    data.set('referrer_page', H.referrerPage ? H.referrerPage() : '');
-    data.set('branch', H.branchFor ? H.branchFor(landing) : '');
-    data.set('dapem_event_id', submissionId);
-    data.set('dapem_path', location.pathname);
-    data.set('dapem_analytics_consent', consent ? 'granted' : 'denied');
-    if (testId && /^[a-f0-9-]{36}$/i.test(testId)) data.set('dapem_test_id', testId);
+    data.landing_page = landing;
+    data.referrer_page = H.referrerPage ? H.referrerPage() : '';
+    data.branch = H.branchFor ? H.branchFor(landing) : '';
+    data.form_name = 'audit-popup';
     submitBtn.disabled = true; submitLabel.textContent = 'Sending...'; note.hidden = true;
-    fetch('/contact-submit.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: data.toString() })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (result) {
-        if (result.accepted !== true || !result.eventId) throw new Error('The server did not confirm this request.');
+    H.send(data, 'New free audit request from ' + location.pathname + ' – AIkonX website')
+      .then(function () {
         /* GA4 generate_lead once per confirmed receipt (consent-gated): identifiers only, no personal data. */
         if (consent && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, landing_page: landing, branch: H.branchFor ? H.branchFor(landing) : '' });
-        if (H.observe) H.observe(result.eventId, testId, 'audit-popup');
+        if (H.observe) H.observe(submissionId, testId, 'audit-popup');
         done = true; form.hidden = true; success.hidden = false; success.focus();
       }).catch(function () {
         note.textContent = 'Sorry, that did not send. Please email hello@aikonx.com.au or call +61 3 7058 1446.';
