@@ -7,6 +7,9 @@
 .post-page .pagehero .lede{max-width:760px;margin-left:auto;margin-right:auto}
 .post-page .pagehero .post-meta{margin-top:18px}
 
+/* Sticky fix: body{overflow-x:hidden} (pages.css) made body a scroll container, so the sticky contents list never stuck. clip keeps the sideways-overflow protection without that. */
+body.post-page{overflow-x:clip}
+
 /* Reading column */
 .post-page main.section{padding-top:clamp(40px,6vh,72px)}
 .post-page .prose{max-width:720px;margin:0 auto}
