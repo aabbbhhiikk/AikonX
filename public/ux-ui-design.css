@@ -33,10 +33,10 @@
 /* deliverables: table shown as icon cards */
 .ux .table-wrap.ux-deliv{border:0;overflow:visible;margin-top:32px}
 .ux .ux-deliv table{display:block;min-width:0;border:0;background:transparent}
-.ux .ux-deliv thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ux .ux-deliv thead{display:none}
 .ux .ux-deliv tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .ux .ux-deliv tbody tr{display:block}
-.ux .ux-deliv th,.ux .ux-deliv td{display:block;border:0;padding:0;background:transparent}
+.ux .ux-deliv tbody th,.ux .ux-deliv tbody td{display:block;border:0;padding:0;background:transparent!important}
 .ux .ux-deliv tbody th{margin-bottom:8px;color:#0a0a0a;font-size:1.1rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .ux .ux-deliv td{color:#59646d;font-size:15px;line-height:1.6}
 .ux .ux-deliv tr:nth-child(1){--ic:var(--ic-1)}.ux .ux-deliv tr:nth-child(2){--ic:var(--ic-2)}.ux .ux-deliv tr:nth-child(3){--ic:var(--ic-3)}.ux .ux-deliv tr:nth-child(4){--ic:var(--ic-4)}.ux .ux-deliv tr:nth-child(5){--ic:var(--ic-5)}.ux .ux-deliv tr:nth-child(6){--ic:var(--ic-6)}.ux .ux-deliv tr:nth-child(7){--ic:var(--ic-7)}.ux .ux-deliv tr:nth-child(8){--ic:var(--ic-8)}.ux .ux-deliv tr:nth-child(9){--ic:var(--ic-9)}.ux .ux-deliv tr:nth-child(10){--ic:var(--ic-10)}
@@ -68,10 +68,10 @@
 @media(max-width:700px){
 .ux .ux-cost{overflow:visible;border:0}
 .ux .ux-cost table{display:block;min-width:0;border:0;background:transparent}
-.ux .ux-cost thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ux .ux-cost thead{display:none}
 .ux .ux-cost tbody,.ux .ux-cost tr,.ux .ux-cost th,.ux .ux-cost td{display:block}
 .ux .ux-cost tr{margin-bottom:16px;border:1px solid #e3e6ea;background:#fff}
-.ux .ux-cost th,.ux .ux-cost td{border:0;background:transparent!important}
+.ux .ux-cost tbody th,.ux .ux-cost tbody td{border:0;background:transparent!important}
 .ux .ux-cost tbody th{padding-bottom:4px;font-size:1.1rem}
 .ux .ux-cost td::before{display:block;margin-bottom:4px;color:#004a96;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .ux .ux-cost td:nth-child(2)::before{content:"Typical hourly rate (AUD)"}
