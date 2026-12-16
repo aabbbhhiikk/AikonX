@@ -122,7 +122,7 @@
 .wr-steps>div:last-child::after{display:none}
 .wr-stack{border:0;background:transparent}
 .wr-stack table,.wr-stack tbody,.wr-stack tr,.wr-stack th,.wr-stack td{display:block;width:100%}
-.wr-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wr .wr-stack thead{display:none}
 .wr .wr-stack tbody tr{margin-bottom:14px;padding:18px;border:1px solid #e3e6e8;background:#fff}
 .wr .wr-stack tbody tr:nth-child(even),.wr .wr-cost tbody tr:nth-child(n+5){background:#fff}
 .wr .wr-stack tbody th,.wr .wr-stack tbody td{padding:0;border:0}
