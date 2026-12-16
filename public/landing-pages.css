@@ -30,7 +30,7 @@
 .lp .lp-incl tbody th{margin-bottom:8px;color:#0a0a0a;font-size:1.1rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .lp .lp-incl td{color:#59646d;font-size:15px;line-height:1.6}
 .lp .lp-incl tr:nth-child(1){--ic:var(--ic-5)}.lp .lp-incl tr:nth-child(2){--ic:var(--ic-6)}.lp .lp-incl tr:nth-child(3){--ic:var(--ic-7)}.lp .lp-incl tr:nth-child(4){--ic:var(--ic-8)}.lp .lp-incl tr:nth-child(5){--ic:var(--ic-9)}.lp .lp-incl tr:nth-child(6){--ic:var(--ic-10)}
-.lp .prose a{text-decoration:underline;text-underline-offset:3px}
+.lp .prose a:not(.btn){text-decoration:underline;text-underline-offset:3px}
 .lp .lp-incl+.prose{margin-top:24px}
 
 /* 4-step timeline */
