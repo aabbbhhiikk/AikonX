@@ -103,7 +103,7 @@
   if (qs && svcField && !svcField.value) svcField.value = qs;
   var srcField = form.querySelector('[name="source_url"]');
   if (srcField && location.href) srcField.value = location.href;
-  function serviceValue() { return (form.dataset && form.dataset.service) || qs || ''; }
+  function serviceValue() { return (form.dataset && form.dataset.service) || qs || 'general'; }
   function startParams() {
     var d = form.dataset || {};
     var p = { form_id: d.formId || 'contact_page', form_name: d.formName || 'contact', form_location: d.formLocation || 'contact_page', form_page: location.pathname, page_path: location.pathname };
