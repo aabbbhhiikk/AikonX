@@ -20,7 +20,7 @@
   function startParams() {
     var p = { form_id: 'audit_popup', form_name: 'audit-popup', form_location: 'homepage_hero', form_page: location.pathname, page_path: location.pathname };
     var s = H.queryService ? H.queryService() : '';
-    if (s) p.service = s;
+    p.service = s || 'general';
     return p;
   }
   function req() { return ' <span class="ap__req" aria-hidden="true">*</span>'; }
@@ -158,7 +158,7 @@
     data.referrer_page = H.referrerPage ? H.referrerPage() : '';
     data.branch = H.branchFor ? H.branchFor(landing) : '';
     data.form_name = 'audit-popup';
-    if (H.queryService && H.queryService()) data.service = H.queryService();
+    data.service = (H.queryService && H.queryService()) || 'general';
     submitBtn.disabled = true; submitLabel.textContent = 'Sending...'; note.hidden = true;
     H.send(data, 'New free audit request from ' + location.pathname + ' – AIkonX website')
       .then(function () {
