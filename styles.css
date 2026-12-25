@@ -622,6 +622,19 @@ body.is-ready .nav{ opacity:1; }
 .service__logos svg{ width:26px; height:26px; display:block; flex:0 0 auto; }
 .service h3{ margin:18px 0 0; font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:#0a0a0a; }
 .service p{ margin:10px 0 0; color:#6b7378; font-size:0.95rem; line-height:1.5; }
+/* Services header: two columns from 981px (title left, intro right) */
+@media (min-width:981px){
+  #services{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:clamp(40px, 5vw, 96px);
+    align-items:start;
+  }
+  #services .section__eyebrow{ grid-column:1; grid-row:1; }
+  #services .section__title{ grid-column:1; grid-row:2; }
+  #services .section__intro{ grid-column:2; grid-row:1 / span 2; align-self:end; margin:0; max-width:56ch; }
+  #services .services__grid{ grid-column:1 / -1; }
+}
 
 /* Results */
 .metrics{
