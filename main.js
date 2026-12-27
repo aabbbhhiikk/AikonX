@@ -1,29 +1,6 @@
-/* ─── Non-critical CSS loader ────────────────────────────────────────────────
-   The compiled site stylesheet (assets/index-HASH.css) is made non-blocking
-   by the "non-blocking-css" Vite plugin in vite.config.ts, which transforms
-   every Vite-injected <link rel="stylesheet"> in the built index.html to use
-   media="print" onload="this.media='all'" at build time.
-
-   This file handles only Google Fonts, which is a third-party stylesheet not
-   managed by Vite. The inline <style> in <head> covers all above-the-fold
-   content so the page paints immediately without any external CSS.
-─────────────────────────────────────────────────────────────────────────── */
-(function loadNonCriticalCSS() {
-  function loadCSS(href, crossorigin) {
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    if (crossorigin) link.crossOrigin = crossorigin;
-    // media=print trick: browser fetches immediately (low priority, non-blocking)
-    // then onload swaps to 'all' so styles apply once downloaded.
-    link.media = 'print';
-    link.onload = function () { this.media = 'all'; };
-    document.head.appendChild(link);
-  }
-  // Google Fonts — fetched non-blocking; display=swap prevents FOIT
-  loadCSS('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap', 'anonymous');
-  // The full site stylesheet is handled non-blocking by the Vite build plugin.
-})();
+/* Fonts are self-hosted (@font-face in the critical CSS of index.html), so
+   there is no third-party font stylesheet to load. The compiled site
+   stylesheet is made non-blocking by the Vite plugin in vite.config.ts. */
 
 (function () {
   var nav = document.querySelector(".nav");
@@ -193,4 +170,40 @@
   if (p && typeof p.catch === "function") {
     p.catch(function () { /* video autoplay blocked — decorative only, no action needed */ });
   }
+})();
+
+/* Infographics: start each one when it scrolls into view (adds .is-live),
+   and count the result figures up to the value already in the HTML. */
+(function () {
+  var targets = document.querySelectorAll(".loop, .flow, .platform-visual, .metrics, .dial");
+  if (!targets.length) return;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function countUp(el) {
+    var final = el.textContent;
+    var m = /^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/.exec(final);
+    if (!m) return;
+    var end = parseFloat(m[2]), decimals = (m[2].split(".")[1] || "").length, t0 = null, dur = 1400;
+    el.style.minWidth = el.getBoundingClientRect().width + "px";
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = p < 1 ? m[1] + (end * eased).toFixed(decimals) + m[3] : final;
+      if (p < 1) requestAnimationFrame(frame); else el.style.minWidth = "";
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function start(el) {
+    el.classList.add("is-live");
+    if (!calm) el.querySelectorAll("[data-count]").forEach(countUp);
+  }
+
+  if (!("IntersectionObserver" in window) || calm) { targets.forEach(function (el) { el.classList.add("is-live"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { start(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.3, rootMargin: "0px 0px -6% 0px" });
+  targets.forEach(function (el) { io.observe(el); });
 })();

@@ -1,5 +1,6 @@
 import "./index.css";
 import "../styles.css";
+import "../theme.css";
 
 // Mount each below-fold React component only when its container scrolls into
 // the viewport. This keeps zero React/framer-motion/Three.js code on the
