@@ -6,20 +6,23 @@
   <meta name="google-site-verification" content="YAe-c84bwqW_q15Q0MQXuJ6hq4UoSADKWrECdjLjIRY" />
   <title>Marketing Agency Melbourne | AI-Powered Digital Marketing | AIkonX</title>
   <meta name="description" content="South Melbourne digital marketing agency fully managed by AI agents, with humans monitoring every outcome. SEO, GEO, paid ads, CRO, web. Book a free demo.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Google Fonts is loaded non-blocking from main.js (loadNonCriticalCSS).
-       The compiled site stylesheet is made non-blocking by the Vite build
-       plugin (non-blocking-css in vite.config.ts) which transforms Vite's
-       injected <link rel="stylesheet"> to use media="print" onload at build
-       time. The inline <style> below covers all ATF content immediately. -->
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  </noscript>
+  <!-- Fonts are self-hosted from /fonts (no third-party request). The display
+       face is preloaded because the hero headline (LCP text) uses it. -->
+  <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Critical above-the-fold CSS inlined to eliminate render-blocking stylesheet request -->
   <style>
+    @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+      src:url(/fonts/bricolage-grotesque.woff2) format("woff2");}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+      src:url(/fonts/inter.woff2) format("woff2");}
+    @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;
+      src:url(/fonts/jetbrains-mono.woff2) format("woff2");}
     :root{
-      --bg:#ffffff;--text:#0a0a0a;--muted:#1a1a1a;--blue:#006cd2;--blue-dark:#0053a3;
+      --bg:#ffffff;--text:#0b1220;--muted:#1a1a1a;--blue:#006cd2;--blue-dark:#0053a3;
+      --ink:#0b1220;--body:#465260;--sand:#f6f1ea;--amber:#f59e0b;
+      --display:"Bricolage Grotesque","Inter","Helvetica Neue",Arial,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
       --headline-muted:#6b7378;--glass:rgba(0,0,0,0.13);--glass-blur:18px;
       --glass-light:rgba(255,255,255,0.28);--radius:0;
       --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -54,20 +57,25 @@
     body.is-ready .nav{opacity:1;transition:none;}
     /* Hero */
     .hero{margin-top:auto;margin-bottom:auto;max-width:none;position:relative;z-index:1;}
-    .lede{position:relative;z-index:1;margin-top:clamp(22px,2.6vw,32px);max-width:700px;
-      overflow:hidden;color:#1a1a1a;font-size:clamp(17px,1.8vw,20px);font-weight:300;
-      line-height:1.5;letter-spacing:-0.01em;}
+    .lede{position:relative;z-index:1;margin-top:clamp(22px,2.6vw,32px);max-width:min(700px,50vw);
+      overflow:hidden;color:#465260;font-size:clamp(17px,1.5vw,20px);font-weight:400;
+      line-height:1.6;letter-spacing:-0.006em;}
     .headline{margin-top:clamp(22px,2.8vw,36px);
-      font-size:min(calc(clamp(2.9rem,5.9vw,5rem) + 3px), 3.9vw);font-weight:600;
-      line-height:1.18;letter-spacing:-0.038em;}
-    .headline__mask{display:block;overflow:hidden;}
+      font-family:var(--display);color:var(--ink);
+      font-size:min(clamp(3rem,6vw,5.6rem), 4.7vw);font-weight:700;
+      line-height:1.02;letter-spacing:-0.035em;text-wrap:balance;}
+    .hero__tag{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;
+      background:#fff;border:1px solid #d9e6f4;color:#0b1220;font-family:var(--mono);
+      font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+    .hero__tag i{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:0 0 auto;}
+    .headline__mask{display:block;overflow:hidden;padding-bottom:.08em;}
     @media(min-width:821px){.headline{max-width:56vw;}}
     .headline__rise{display:block;
       animation:type-rise .85s cubic-bezier(0.16,1,0.3,1) var(--d) backwards;}
     .lede__rise{display:block;
       animation:type-rise .9s cubic-bezier(0.16,1,0.3,1) var(--d) backwards;}
     .headline__muted{color:#6b7378;font-weight:600;}
-    .headline__accent{position:relative;color:#6b7378;white-space:nowrap;}
+    .headline__accent{position:relative;color:#9fb3c8;white-space:nowrap;}
     .headline__accent::before,.headline__accent::after{content:attr(data-text);
       position:absolute;left:0;top:0;white-space:nowrap;
       -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 72px),transparent 100%);
@@ -82,7 +90,7 @@
     .actions{display:flex;gap:12px;margin-top:clamp(28px,3.4vw,42px);}
     .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;
       height:58px;border-radius:0;padding:12px 10px 12px 22px;gap:18px;
-      font-size:16px;font-weight:500;letter-spacing:-0.015em;line-height:1;white-space:nowrap;}
+      font-size:16px;font-weight:600;letter-spacing:-0.01em;line-height:1;white-space:nowrap;}
     .btn::before{content:"";position:absolute;inset:0;transform:scaleX(0);
       transform-origin:left;transition:transform .4s cubic-bezier(0.16,1,0.3,1);
       pointer-events:none;z-index:0;}
@@ -120,11 +128,12 @@
       html,body{overflow:auto;overflow-x:hidden;}
       .page{height:auto;min-height:100vh;min-height:100dvh;overflow:hidden;}
       .hero{margin-top:48px;}
-      .headline{font-size:calc(clamp(2.75rem,10vw,3.85rem) + 3px);}
+      .headline{font-size:clamp(2.6rem,11vw,3.9rem);line-height:1.04;}
       .actions{flex-wrap:wrap;}
       .actions .btn{max-width:100%;white-space:normal;}
       .actions .btn--ghost{width:100%;text-align:center;justify-content:center;}
       .lede{width:100%;max-width:700px;margin-top:24px;}
+      .hero__tag{font-size:11px;}
     }
     /* Reduced motion */
     @media(prefers-reduced-motion:reduce){
@@ -288,6 +297,7 @@
     </div>
 
     <section class="hero">
+      <p class="hero__tag wipe" style="--d:0.2s"><i aria-hidden="true"></i>AI agents on live data, 24/7</p>
       <h1 class="headline">
         <span class="headline__mask">
           <span class="headline__rise" style="--d:0.26s">
@@ -340,9 +350,24 @@
 
     <!-- Services -->
     <section class="section reveal" id="services">
+      <div class="sec-head sec-head--split">
+        <div>
       <p class="section__eyebrow">What we do</p>
       <h2 class="section__title">Full-funnel marketing, fully managed by AI agents.</h2>
       <p class="section__intro">Our agents discover, analyse, prioritise and plan, then execute and monitor your campaigns 24/7 on live data. Our human team monitors the work and approves your plan during business hours. You get the speed of AI with human judgement.</p>
+        </div>
+        <figure class="loop" aria-label="How the agents work: discover, analyse, prioritise, plan, execute and monitor, around the clock">
+          <svg viewBox="-40 0 500 420" role="img" aria-hidden="true">
+            <circle class="loop__ring" cx="210" cy="210" r="132"/>
+            <circle class="loop__track" cx="210" cy="210" r="132" pathLength="100"/>
+            <g class="loop__orbit"><circle cx="210" cy="78" r="6"/></g>
+            <g class="loop__node" style="--i:0"><circle cx="210" cy="78" r="17"/><text x="210" y="82" text-anchor="middle">01</text></g><g class="loop__node" style="--i:1"><circle cx="324.3" cy="144" r="17"/><text x="324.3" y="148" text-anchor="middle">02</text></g><g class="loop__node" style="--i:2"><circle cx="324.3" cy="276" r="17"/><text x="324.3" y="280" text-anchor="middle">03</text></g><g class="loop__node" style="--i:3"><circle cx="210" cy="342" r="17"/><text x="210" y="346" text-anchor="middle">04</text></g><g class="loop__node" style="--i:4"><circle cx="95.7" cy="276" r="17"/><text x="95.7" y="280" text-anchor="middle">05</text></g><g class="loop__node" style="--i:5"><circle cx="95.7" cy="144" r="17"/><text x="95.7" y="148" text-anchor="middle">06</text></g>
+            <text class="loop__label" style="--i:0" x="210" y="48" text-anchor="middle">Discover</text><text class="loop__label" style="--i:1" x="353.8" y="131" text-anchor="start">Analyse</text><text class="loop__label" style="--i:2" x="353.8" y="297" text-anchor="start">Prioritise</text><text class="loop__label" style="--i:3" x="210" y="380" text-anchor="middle">Plan</text><text class="loop__label" style="--i:4" x="66.2" y="297" text-anchor="end">Execute</text><text class="loop__label" style="--i:5" x="66.2" y="131" text-anchor="end">Monitor</text>
+            <text class="loop__big" x="210" y="206" text-anchor="middle">24/7</text>
+            <text class="loop__small" x="210" y="232" text-anchor="middle">ON LIVE DATA</text>
+          </svg>
+        </figure>
+      </div>
       <div class="services__grid">
         <article class="service">
           <div class="service__logos" aria-label="Google Ads and Microsoft Ads">
@@ -379,22 +404,22 @@
           <p>Clean tracking and live dashboards, so every decision is backed by data.</p>
         </article>
         <article class="service">
-          <div class="service__logos" aria-hidden="true"></div>
+          <div class="service__logos service__logos--ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg></div>
           <h3>AI Search Optimisation (GEO)</h3>
           <p>Structure your content and brand signals so ChatGPT, Gemini, Copilot and Google AI Overviews can cite and recommend you.</p>
         </article>
         <article class="service">
-          <div class="service__logos" aria-hidden="true"></div>
+          <div class="service__logos service__logos--ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <h3>Local SEO</h3>
           <p>Google Business Profile, local citations and reviews, so you show up in the map pack across the areas you serve.</p>
         </article>
         <article class="service">
-          <div class="service__logos" aria-hidden="true"></div>
+          <div class="service__logos service__logos--ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.2V19l-4-2v-3.8z"/></svg></div>
           <h3>Conversion Rate Optimisation</h3>
           <p>Testing of headlines, forms, offers and page flow so more of the traffic you already pay for becomes enquiries.</p>
         </article>
         <article class="service">
-          <div class="service__logos" aria-hidden="true"></div>
+          <div class="service__logos service__logos--ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="1"/><path d="M3 8.5h18M9 20.5h6"/></svg></div>
           <h3>Web Design &amp; Development</h3>
           <p>Mobile-first websites built for speed, search visibility and conversion.</p>
         </article>
@@ -414,6 +439,12 @@
       <p class="section__intro">Each month you receive a plain-English review covering revenue, pipeline and cost per acquisition, with clear next steps. Find us at 22 Kings Place, South Melbourne VIC 3205 / <a href="tel:+61370581446">+61 3 7058 1446</a>, or <a href="/contact/">book a free demo</a>.</p>
       </div>
       </div>
+      <ol class="flow" aria-label="How it starts">
+        <li class="flow__step" style="--i:0"><span class="flow__dot" aria-hidden="true">1</span><span class="flow__time">Day 0</span><strong>Book a free demo</strong><span class="flow__text">Tell us your goals.</span></li>
+        <li class="flow__step" style="--i:1"><span class="flow__dot" aria-hidden="true">2</span><span class="flow__time">Minutes</span><strong>AI drafts your plan</strong><span class="flow__text">Built from your goals and live data.</span></li>
+        <li class="flow__step" style="--i:2"><span class="flow__dot" aria-hidden="true">3</span><span class="flow__time">2 business days</span><strong>Our team approves it</strong><span class="flow__text">People check the plan before anything runs.</span></li>
+        <li class="flow__step" style="--i:3"><span class="flow__dot" aria-hidden="true">4</span><span class="flow__time">24/7</span><strong>Campaigns launch</strong><span class="flow__text">Agents run the work. You get a plain-English review each month.</span></li>
+      </ol>
     </section>
 
     <!-- Platform + interactive world -->
@@ -432,6 +463,17 @@
           </ul>
         </div>
         <div class="platform-visual">
+          <div class="pv-card pv-card--channels" aria-hidden="true">
+            <span class="pv-card__title">Channels</span>
+            <span class="pv-row"><i></i>Paid search<b style="--w:82%"></b></span>
+            <span class="pv-row"><i></i>Paid social<b style="--w:64%"></b></span>
+            <span class="pv-row"><i></i>SEO &amp; content<b style="--w:74%"></b></span>
+            <span class="pv-row"><i></i>Analytics<b style="--w:56%"></b></span>
+          </div>
+          <div class="pv-card pv-card--spark" aria-hidden="true">
+            <span class="pv-card__title"><i></i>Live view</span>
+            <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="pv-area" d="M0 58 L22 52 L44 55 L66 42 L88 45 L110 32 L132 35 L154 20 L176 23 L200 8 V70 H0z"/><path class="pv-line" pathLength="100" d="M0 58 L22 52 L44 55 L66 42 L88 45 L110 32 L132 35 L154 20 L176 23 L200 8"/></svg>
+          </div>
           <img class="platform-beaver" src="/assets/images/platform-5f1cecd5-1172.webp" srcset="/assets/images/platform-5f1cecd5-800.webp 800w, /assets/images/platform-5f1cecd5-1172.webp 1172w" sizes="(min-width:768px) 586px, 100vw" alt="AIkonX beaver mascot in pilot goggles flying a blue propeller plane" width="1538" height="1022" loading="lazy" decoding="async">
         </div>
       </div>
@@ -442,10 +484,10 @@
       <p class="section__eyebrow">Results</p>
       <h2 class="section__title">Numbers our clients actually feel.</h2>
       <div class="metrics">
-        <div class="metric"><div class="metric__value">4.8x</div><div class="metric__label">Average return on ad spend</div></div>
-        <div class="metric"><div class="metric__value">+212%</div><div class="metric__label">Growth in qualified leads</div></div>
-        <div class="metric"><div class="metric__value">-37%</div><div class="metric__label">Lower cost per acquisition</div></div>
-        <div class="metric"><div class="metric__value">100+</div><div class="metric__label">Brands scaled to date</div></div>
+        <div class="metric"><svg class="metric__viz" viewBox="0 0 120 56" aria-hidden="true"><rect class="v-base" x="6" y="44" width="26" height="10"/><rect class="v-grow" x="40" y="6" width="26" height="48"/><path class="v-rule" d="M0 55h120"/></svg><div class="metric__value" data-count>4.8x</div><div class="metric__label">Average return on ad spend</div></div>
+        <div class="metric"><svg class="metric__viz" viewBox="0 0 120 56" aria-hidden="true"><path class="v-line" pathLength="100" d="M4 48 L28 42 L50 44 L72 30 L94 22 L116 6"/><circle class="v-dot" cx="116" cy="6" r="4"/><path class="v-rule" d="M0 55h120"/></svg><div class="metric__value" data-count>+212%</div><div class="metric__label">Growth in qualified leads</div></div>
+        <div class="metric"><svg class="metric__viz" viewBox="0 0 120 56" aria-hidden="true"><rect class="v-step" style="--i:0" x="6" y="8" width="20" height="46"/><rect class="v-step" style="--i:1" x="34" y="18" width="20" height="36"/><rect class="v-step" style="--i:2" x="62" y="26" width="20" height="28"/><rect class="v-step v-step--hi" style="--i:3" x="90" y="32" width="20" height="22"/><path class="v-rule" d="M0 55h120"/></svg><div class="metric__value" data-count>-37%</div><div class="metric__label">Lower cost per acquisition</div></div>
+        <div class="metric"><svg class="metric__viz" viewBox="0 0 120 56" aria-hidden="true"><rect class="v-cell" style="--i:0" x="4" y="8" width="8" height="8"/><rect class="v-cell" style="--i:1" x="15.4" y="8" width="8" height="8"/><rect class="v-cell" style="--i:2" x="26.8" y="8" width="8" height="8"/><rect class="v-cell" style="--i:3" x="38.2" y="8" width="8" height="8"/><rect class="v-cell" style="--i:4" x="49.6" y="8" width="8" height="8"/><rect class="v-cell" style="--i:5" x="61" y="8" width="8" height="8"/><rect class="v-cell" style="--i:6" x="72.4" y="8" width="8" height="8"/><rect class="v-cell" style="--i:7" x="83.8" y="8" width="8" height="8"/><rect class="v-cell" style="--i:8" x="95.2" y="8" width="8" height="8"/><rect class="v-cell" style="--i:9" x="106.60000000000001" y="8" width="8" height="8"/><rect class="v-cell" style="--i:10" x="4" y="23" width="8" height="8"/><rect class="v-cell" style="--i:11" x="15.4" y="23" width="8" height="8"/><rect class="v-cell" style="--i:12" x="26.8" y="23" width="8" height="8"/><rect class="v-cell" style="--i:13" x="38.2" y="23" width="8" height="8"/><rect class="v-cell" style="--i:14" x="49.6" y="23" width="8" height="8"/><rect class="v-cell" style="--i:15" x="61" y="23" width="8" height="8"/><rect class="v-cell" style="--i:16" x="72.4" y="23" width="8" height="8"/><rect class="v-cell" style="--i:17" x="83.8" y="23" width="8" height="8"/><rect class="v-cell" style="--i:18" x="95.2" y="23" width="8" height="8"/><rect class="v-cell" style="--i:19" x="106.60000000000001" y="23" width="8" height="8"/><rect class="v-cell" style="--i:20" x="4" y="38" width="8" height="8"/><rect class="v-cell" style="--i:21" x="15.4" y="38" width="8" height="8"/><rect class="v-cell" style="--i:22" x="26.8" y="38" width="8" height="8"/><rect class="v-cell" style="--i:23" x="38.2" y="38" width="8" height="8"/><rect class="v-cell" style="--i:24" x="49.6" y="38" width="8" height="8"/><rect class="v-cell" style="--i:25" x="61" y="38" width="8" height="8"/><rect class="v-cell" style="--i:26" x="72.4" y="38" width="8" height="8"/><rect class="v-cell" style="--i:27" x="83.8" y="38" width="8" height="8"/><rect class="v-cell" style="--i:28" x="95.2" y="38" width="8" height="8"/><rect class="v-cell" style="--i:29" x="106.60000000000001" y="38" width="8" height="8"/></svg><div class="metric__value" data-count>100+</div><div class="metric__label">Brands scaled to date</div></div>
       </div>
       <div class="cases">
         <article class="case">
@@ -485,6 +527,21 @@
           <p class="section__eyebrow">Why AIkonX</p>
           <h2 class="section__title">AI speed. Human judgement.</h2>
           <p class="section__intro">AI agents do the daily work: discovering opportunities, analysing the data, prioritising and planning, then executing and monitoring your campaigns 24/7. Our human team monitors every activity, process and outcome.</p>
+          <figure class="dial" aria-label="AI agents work around the clock. Our human team is available in business hours.">
+            <svg viewBox="0 0 300 300" aria-hidden="true">
+              <g class="dial__ticks"><path d="M150.0 54.0L150.0 42.0"/><path d="M176.4 51.5L178.0 45.7"/><path d="M201.0 61.7L204.0 56.5"/><path d="M222.1 77.9L226.4 73.6"/><path d="M238.3 99.0L243.5 96.0"/><path d="M248.5 123.6L254.3 122.0"/><path d="M246.0 150.0L258.0 150.0"/><path d="M248.5 176.4L254.3 178.0"/><path d="M238.3 201.0L243.5 204.0"/><path d="M222.1 222.1L226.4 226.4"/><path d="M201.0 238.3L204.0 243.5"/><path d="M176.4 248.5L178.0 254.3"/><path d="M150.0 246.0L150.0 258.0"/><path d="M123.6 248.5L122.0 254.3"/><path d="M99.0 238.3L96.0 243.5"/><path d="M77.9 222.1L73.6 226.4"/><path d="M61.7 201.0L56.5 204.0"/><path d="M51.5 176.4L45.7 178.0"/><path d="M54.0 150.0L42.0 150.0"/><path d="M51.5 123.6L45.7 122.0"/><path d="M61.7 99.0L56.5 96.0"/><path d="M77.9 77.9L73.6 73.6"/><path d="M99.0 61.7L96.0 56.5"/><path d="M123.6 51.5L122.0 45.7"/></g>
+              <circle class="dial__bg" cx="150" cy="150" r="128"/>
+              <circle class="dial__ai" cx="150" cy="150" r="128" pathLength="100"/>
+              <circle class="dial__bg" cx="150" cy="150" r="82"/>
+              <circle class="dial__human" cx="150" cy="150" r="82" pathLength="100"/>
+              <g class="dial__hand"><circle cx="150" cy="22" r="8"/></g>
+              <text class="dial__big" x="150" y="158" text-anchor="middle">24/7</text>
+            </svg>
+            <figcaption class="dial__legend">
+              <span><i class="dial__key dial__key--ai"></i>AI agents, around the clock</span>
+              <span><i class="dial__key dial__key--human"></i>Human team, business hours</span>
+            </figcaption>
+          </figure>
         </div>
         <ul class="about__points">
           <li><strong>Agents that work 24/7 on live data</strong><span>The agents execute and monitor your campaigns around the clock. Our human team is available in business hours.</span></li>
