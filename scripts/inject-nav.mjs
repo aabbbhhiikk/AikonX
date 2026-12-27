@@ -41,6 +41,28 @@ function checkSchema(html, rel, warn) {
   }
 }
 
+/* Fonts are self-hosted (/fonts, declared in pages.css): swap the Google Fonts
+   request on every page for a preload of the local Inter file. */
+const FONT_PRELOAD = '<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>';
+function localFonts(html) {
+  html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"[^>]*>\s*/g, '');
+  return html.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Inter[^"]*">/, FONT_PRELOAD);
+}
+
+/* Service pages: a four-stage rail at the foot of the hero showing where the
+   service sits (the stage is read from the page's own eyebrow). */
+const STAGES = ['Get found', 'Drive traffic', 'Convert', 'Measure'];
+function stageRail(html) {
+  const eb = /<p class="eyebrow">([\s\S]*?)<\/p>/.exec(html);
+  if (!eb || html.includes('class="ax-stage"')) return html;
+  const text = eb[1].replace(/<[^>]*>/g, '').trim();
+  const at = STAGES.findIndex((st) => new RegExp('Services\\s*/\\s*' + st + '$', 'i').test(text));
+  if (at < 0) return html;
+  const rail = '<div class="ax-stage"><p class="ax-stage__label">Where this service fits</p><ol>' +
+    STAGES.map((st, i) => `<li${i === at ? ' class="is-on"' : ''}><b>0${i + 1}</b><span>${st}</span></li>`).join('') + '</ol></div>';
+  return html.replace(/(<section class="pagehero[^"]*"[^>]*>[\s\S]*?)(<\/section>)/, (m, a, b) => a + rail + b);
+}
+
 const warnings = [];
 const warn = (w) => { warnings.push(w); console.warn('[nav] WARN ' + w); };
 let done = 0;
@@ -73,6 +95,7 @@ for (const file of walk(DIST)) {
     col.includes('href="/blog/"') ? col : col.replace(/<\/(nav|div)>$/, '<a href="/blog/">Blog</a></$1>'));
 
   if (/<header class="nav"/.test(html) || /class="mobile-menu"/.test(html)) warn(`${rel}: legacy header still present`);
+  html = stageRail(localFonts(html));
   checkSchema(html, rel, warn);
   writeFileSync(file, html);
   done++;

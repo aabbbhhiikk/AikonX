@@ -301,3 +301,13 @@ body{ color:var(--ink); font-feature-settings:"cv11","ss01"; }
 /* hero copy stays clear of the mascot video on desktop */
 @media (min-width:821px){ .lede{ max-width:min(700px, 50vw); color:var(--body); font-weight:400; line-height:1.6; } }
 @media (max-width:820px){ .lede{ color:var(--body); font-weight:400; line-height:1.6; } }
+
+/* ---------- Testimonials: same card language as the rest of the page ---------- */
+#testimonials-root .rounded-3xl{ border-radius:0; border-color:var(--line); box-shadow:none; padding:32px 30px; background:#fff; }
+#testimonials-root .rounded-3xl > div:first-child{ font-family:var(--display); font-size:1.15rem; font-weight:500; line-height:1.4; letter-spacing:-.012em; color:var(--ink); }
+#testimonials-root .rounded-3xl > div:first-child::before{ content:"\201C"; display:block; height:26px; margin-bottom:6px; font-size:3rem; line-height:1; color:#006cd2; }
+#testimonials-root .rounded-3xl .font-medium{ font-weight:600; color:var(--ink); }
+#testimonials-root .rounded-3xl .opacity-60{ opacity:1; color:var(--body); font-size:.9rem; }
+#testimonials-root .rounded-3xl svg{ border-radius:0; }
+#testimonials-root .rounded-3xl svg rect{ rx:0; }
+#testimonials-root p{ color:var(--body); }

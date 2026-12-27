@@ -221,6 +221,7 @@ pre{overflow-x:auto}
    Display + mono faces are self-hosted from /fonts.
    ================================================================== */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format("woff2")}
 :root{--ink:#0b1220;--body:#465260;--sand:#f6f1ea;--amber:#f59e0b;--line:#e2e8ef;--ease:cubic-bezier(.16,1,.3,1);--display:"Bricolage Grotesque","Inter","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 body{color:var(--ink)}
@@ -292,3 +293,33 @@ h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
 html.ax-js .ax-rise{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease) calc(var(--ax-i,0)*70ms),transform .7s var(--ease) calc(var(--ax-i,0)*70ms)}
 html.ax-js .ax-rise.ax-in{opacity:1;transform:none}
 }
+/* process infographic: any four-step row of numbered cards becomes a connected timeline */
+.fx-steps::before{display:none}
+.cards--4:has(>.card>.num){gap:0;margin-top:44px}
+.cards--4:has(>.card>.num)>.card{padding:0 28px 0 0;border:0;background:transparent;overflow:visible}
+.cards--4:has(>.card>.num)>.card::after{display:none}
+.cards--4:has(>.card>.num)>.card:hover{transform:none;box-shadow:none}
+.cards--4:has(>.card>.num)>.card::before{content:"";position:absolute;left:44px;right:0;top:21px;height:2px;background:linear-gradient(90deg,#006cd2,#9cc6ee);transform-origin:left}
+.cards--4:has(>.card>.num)>.card:last-child::before{display:none}
+.cards--4:has(>.card>.num) .num{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin-bottom:24px;background:#006cd2;color:#fff;font-size:14px;font-weight:600;letter-spacing:0}
+.cards--4:has(>.card>.num)>.card:last-child .num{background:var(--amber);color:var(--ink)}
+.cards--4:has(>.card>.num) h3{font-size:1.35rem}
+@media(max-width:980px){.cards--4:has(>.card>.num){row-gap:36px}.cards--4:has(>.card>.num)>.card::before{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.cards--4:has(>.card>.num)>.card::before{transition:transform .9s var(--ease) calc(.25s + var(--ax-i,var(--i,0))*.18s)}
+html.ax-js .cards--4>.ax-rise:not(.ax-in)::before,html.fx-js .fx-steps:not(.is-in)>.card::before{transform:scaleX(0)}
+}
+/* stage rail in service page heroes (markup written at build time by scripts/inject-nav.mjs) */
+.pagehero>.ax-stage{grid-column:1/-1;margin-top:clamp(36px,4.5vw,64px)}
+.ax-stage__label{margin-bottom:14px;color:#5b6875;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.ax-stage ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ax-stage li{display:flex;align-items:baseline;gap:10px;padding-top:14px;border-top:3px solid #d3dde8;color:#7a8794;font-family:var(--display);font-size:clamp(.95rem,1.3vw,1.2rem);font-weight:600;letter-spacing:-.015em;min-width:0}
+.ax-stage li b{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em}
+.ax-stage li.is-on{border-top-color:#006cd2;color:var(--ink)}
+.ax-stage li.is-on b{color:#006cd2}
+@media(max-width:560px){.ax-stage ol{grid-template-columns:1fr 1fr;row-gap:16px}}
+@media(prefers-reduced-motion:no-preference){
+.ax-stage li{animation:ax-stage-in .7s var(--ease) both}
+.ax-stage li:nth-child(2){animation-delay:.1s}.ax-stage li:nth-child(3){animation-delay:.2s}.ax-stage li:nth-child(4){animation-delay:.3s}
+}
+@keyframes ax-stage-in{from{opacity:0;transform:translateY(10px)}}
