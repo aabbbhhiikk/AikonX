@@ -103,8 +103,16 @@ document.write('<script src="/contact-form.js"><\/script>');
           v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
           v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', img.alt || '');
           v.className = 'ax-clip' + (img.className ? ' ' + img.className : ''); v.poster = img.currentSrc || img.src;
-          v.addEventListener('canplay', function () { if (img.parentNode) { img.replaceWith(v); play.observe(v); } }, { once: true });
+          v.autoplay = true; v.setAttribute('autoplay', '');
+          /* iPhones load a video only once it is on the page and asked to play, so it goes in
+             straight away, parked out of sight, and takes the picture's place when it is running. */
+          var park = 'position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none', done = false;
+          var swap = function () { if (done || !img.parentNode) return; done = true; v.style.cssText = ''; img.replaceWith(v); play.observe(v); };
+          v.style.cssText = park;
+          v.addEventListener('playing', swap); v.addEventListener('canplay', swap);
           v.src = img.getAttribute('data-clip');
+          img.insertAdjacentElement('afterend', v);
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
         });
       }, { rootMargin: '200px' });
       [].forEach.call(clips, function (i) { load.observe(i); });
