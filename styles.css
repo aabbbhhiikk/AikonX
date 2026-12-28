@@ -50,7 +50,7 @@ button{ font:inherit; border:0; cursor:pointer; }
   position:absolute;
   inset:0;
   z-index:0;
-  background:linear-gradient(180deg, #ffffff 58%, #f7f2ed 82%, #f1eae4 100%);
+  background:linear-gradient(180deg, #ffffff 58%, #fbfcfe 82%, #f4f7fb 100%);
   pointer-events:none;
   overflow:hidden;
 }
