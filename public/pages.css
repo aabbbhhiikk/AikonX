@@ -525,3 +525,14 @@ main .fx-pills-title{font-family:var(--display);font-size:clamp(1.3rem,1.9vw,1.7
 @media(min-width:1200px){main .fx-rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}main .fx-rows .fx-row,main .fx-rows .fx-row--flip{grid-template-columns:1fr;align-content:start;gap:18px;padding:28px}main .fx-rows .fx-row__img{height:170px;display:grid;place-items:center start}}
 /* card rows: roomier gaps everywhere */
 .cards{gap:24px}
+/* Hero consistency: same rhythm, picture position and heading weight on every inner page */
+.pagehero .headline{max-width:17em;text-wrap:balance}
+.pagehero .headline.headline--long{font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.07}
+.pagehero .lede{max-width:60ch}
+.pagehero.pagehero .lede~:is(p,div,ul,ol):not(.pagehero__img):not(.ax-stage){margin-top:24px!important}
+.pagehero.pagehero .lede~:is(p,div):has(.btn)+:is(ul,ol,div):not(.pagehero__img):not(.ax-stage){margin-top:18px!important}
+@media(min-width:821px){.pagehero.pagehero.has-img{min-height:clamp(640px,78vh,760px);align-content:center}.pagehero.pagehero.has-img>.pagehero__img{grid-column:2;grid-row:1/span 8;align-self:center}}
+@media(max-width:820px){
+.pagehero.pagehero.has-img>.pagehero__img{grid-column:1;grid-row:1;width:100%;max-width:300px;margin:0 auto 14px}
+.pagehero .headline.headline--long{font-size:clamp(1.8rem,8vw,2.3rem)}
+}
