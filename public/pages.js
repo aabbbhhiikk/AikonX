@@ -48,3 +48,67 @@ document.write('<script src="/contact-form.js"><\/script>');
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Immersive pass: reading progress, pointer-reactive cards, mascot clips that
+   play only while on screen, and the beaver helper. */
+(function () {
+  var d = document, w = window;
+  var calm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function init() {
+    var bar = d.createElement('div'); bar.className = 'ax-progress'; bar.setAttribute('aria-hidden', 'true'); d.body.appendChild(bar);
+    var pal = null, tick = false, path = location.pathname;
+    function onScroll() {
+      tick = false;
+      var max = d.documentElement.scrollHeight - w.innerHeight, p = max > 0 ? Math.min(1, w.scrollY / max) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+      if (pal) pal.classList.toggle('is-on', p > 0.3 && p < 0.93);
+    }
+    w.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+    var skip = /^\/(contact|thank-you|privacy|terms)\//.test(path), closed = false;
+    try { closed = sessionStorage.getItem('axPal') === '0'; } catch (e) {}
+    if (!skip && !closed) {
+      pal = d.createElement('div'); pal.className = 'ax-pal';
+      pal.innerHTML = '<a class="ax-pal__link" href="/contact/"><span class="ax-pal__face"><img src="/assets/images/mascot-helper-192.webp" alt="" width="56" height="56" loading="lazy"></span><span>Want a free<br>growth plan?</span></a><button class="ax-pal__x" type="button" aria-label="Hide this">&times;</button>';
+      d.body.appendChild(pal);
+      pal.querySelector('button').addEventListener('click', function () {
+        pal.remove(); pal = null; try { sessionStorage.setItem('axPal', '0'); } catch (e) {}
+      });
+    }
+    onScroll();
+
+    if (fine && !calm) {
+      [].forEach.call(d.querySelectorAll('.card,.bl-card,.related>a'), function (c) {
+        if (c.querySelector(':scope>.num')) return;
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          c.classList.add('ax-lit');
+          c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          c.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 5).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 5).toFixed(2) + 'deg) translateY(-4px)';
+        });
+        c.addEventListener('pointerleave', function () { c.classList.remove('ax-lit'); c.style.transform = ''; });
+      });
+    }
+
+    var conn = navigator.connection, clips = d.querySelectorAll('img[data-clip]');
+    if (clips.length && !calm && !(conn && conn.saveData) && 'IntersectionObserver' in w) {
+      var play = new IntersectionObserver(function (es) {
+        es.forEach(function (x) { if (x.isIntersecting) { var p = x.target.play(); if (p && p.catch) p.catch(function () {}); } else x.target.pause(); });
+      });
+      var load = new IntersectionObserver(function (es) {
+        es.forEach(function (x) {
+          if (!x.isIntersecting) return;
+          var img = x.target, v = d.createElement('video'); load.unobserve(img);
+          v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', img.alt || '');
+          v.className = 'ax-clip'; v.poster = img.currentSrc || img.src;
+          v.addEventListener('canplay', function () { if (img.parentNode) { img.replaceWith(v); play.observe(v); } }, { once: true });
+          v.src = img.getAttribute('data-clip');
+        });
+      }, { rootMargin: '200px' });
+      [].forEach.call(clips, function (i) { load.observe(i); });
+    }
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+})();
