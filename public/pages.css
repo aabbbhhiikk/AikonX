@@ -377,3 +377,7 @@ body:not(.post-page) .prose:not(.ais-panel *) ol:not([class])>li::before{content
 /* No small label above page titles */
 .pagehero .eyebrow,.eyebrow,.fx-kicker{display:none}
 .pagehero.has-img>.pagehero__img{grid-row:1/span 6}
+
+/* Cut-out mascot pictures sit straight on the page, no box behind them */
+.split img[src*="/mascot-"],.gads-photo img[src*="/mascot-"],figure img[src*="/mascot-"]{background:transparent;object-fit:contain;border:0;box-shadow:none}
+.gads-photo:has(img[src*="/mascot-"]){background:transparent;border:0;box-shadow:none}
