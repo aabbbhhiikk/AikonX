@@ -311,3 +311,6 @@ body{ color:var(--ink); font-feature-settings:"cv11","ss01"; }
 #testimonials-root .rounded-3xl svg{ border-radius:0; }
 #testimonials-root .rounded-3xl svg rect{ rx:0; }
 #testimonials-root p{ color:var(--body); }
+
+/* No small label above titles */
+.section__eyebrow,.hero__tag{display:none}
