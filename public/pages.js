@@ -102,7 +102,7 @@ document.write('<script src="/contact-form.js"><\/script>');
           var img = x.target, v = d.createElement('video'); load.unobserve(img);
           v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
           v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', img.alt || '');
-          v.className = 'ax-clip'; v.poster = img.currentSrc || img.src;
+          v.className = 'ax-clip' + (img.className ? ' ' + img.className : ''); v.poster = img.currentSrc || img.src;
           v.addEventListener('canplay', function () { if (img.parentNode) { img.replaceWith(v); play.observe(v); } }, { once: true });
           v.src = img.getAttribute('data-clip');
         });
