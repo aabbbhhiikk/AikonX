@@ -323,3 +323,53 @@ html.ax-js .cards--4>.ax-rise:not(.ax-in)::before,html.fx-js .fx-steps:not(.is-i
 .ax-stage li:nth-child(2){animation-delay:.1s}.ax-stage li:nth-child(3){animation-delay:.2s}.ax-stage li:nth-child(4){animation-delay:.3s}
 }
 @keyframes ax-stage-in{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- Layout pass: spacing, lists and alignment on every inner page ---------- */
+/* Lists in running text: same size as the paragraphs, clear markers, room between items */
+body:not(.post-page) .prose:not(.ais-panel *) ul:not([class]),body:not(.post-page) .prose:not(.ais-panel *) ol:not([class]){margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:ax-li}
+body:not(.post-page) .prose:not(.ais-panel *) ul:not([class])>li,body:not(.post-page) .prose:not(.ais-panel *) ol:not([class])>li{position:relative;margin:0;padding-left:28px;color:var(--body);font-size:clamp(15px,1.25vw,18px);line-height:1.6;text-wrap:pretty}
+body:not(.post-page) .prose:not(.ais-panel *) ul:not([class])>li::before{content:"";position:absolute;left:3px;top:.6em;width:8px;height:8px;background:#006cd2}
+body:not(.post-page) .prose:not(.ais-panel *) ol:not([class])>li{counter-increment:ax-li;padding-left:46px}
+body:not(.post-page) .prose:not(.ais-panel *) ol:not([class])>li::before{content:counter(ax-li,decimal-leading-zero);position:absolute;left:0;top:.28em;font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.5;color:#006cd2;padding:0 6px;border:1px solid #b8d6f2;background:#fff}
+.prose li strong,.prose li b{color:var(--ink)}
+.prose p+p,.prose ul+p,.prose ol+p{margin-top:18px}
+.prose h3+p{margin-top:10px}
+.prose table,.prose [class*="table"]{margin-top:24px}
+.prose table+*,.prose [class*="table"]+*,.section>table+*{margin-top:30px}
+.checks{gap:12px}
+.card h2{font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15;margin:0 0 4px}
+.pagehero:not(.has-img) .lede{max-width:72ch}
+.section h2.title:has(+.related){font-size:clamp(1.35rem,2vw,1.7rem);margin-bottom:0}
+.related+h2.title{margin-top:56px}
+.related{margin-top:20px}
+
+@media(min-width:1000px){
+  /* Text-only sections: heading on the left, body on the right, so the full width is used */
+  .section:not([class*="cta"]):not([class*="dark"]):not([class*="sources"])>.prose:only-child:not(.cro-wide):not(.wdp-two):has(>h2:first-child):not(:has(>h2~h2)):not(:has(>div:not(.related)>:nth-child(4))){max-width:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(40px,6vw,112px);align-items:start}
+  .section:not([class*="cta"]):not([class*="dark"]):not([class*="sources"])>.prose:only-child:not(.cro-wide):not(.wdp-two):has(>h2:first-child):not(:has(>h2~h2)):not(:has(>div:not(.related)>:nth-child(4)))>h2{grid-column:1;grid-row:1/span 80;margin:0;max-width:16ch;text-wrap:balance}
+  .section:not([class*="cta"]):not([class*="dark"]):not([class*="sources"])>.prose:only-child:not(.cro-wide):not(.wdp-two):has(>h2:first-child):not(:has(>h2~h2)):not(:has(>div:not(.related)>:nth-child(4)))>:not(h2){grid-column:2}
+  .section:not([class*="cta"]):not([class*="dark"]):not([class*="sources"])>.prose:only-child:not(.cro-wide):not(.wdp-two):has(>h2:first-child):not(:has(>h2~h2)):not(:has(>div:not(.related)>:nth-child(4)))>h2+*{margin-top:4px}
+  /* Questions: heading left, list right */
+  .section:has(>h2.title:first-child+.faq-list:last-child){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(40px,6vw,112px);align-items:start}
+  .section:has(>h2.title:first-child+.faq-list:last-child)>.faq-list{margin-top:6px;max-width:none}
+  /* Card rows: no single card left alone on the last row */
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(1):last-child){grid-template-columns:1fr}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(2):last-child),.related:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(4):last-child),.cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(8):last-child),.related:has(>:nth-child(4):last-child),.related:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(5):last-child),.related:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(5):last-child)>*,.related:has(>:nth-child(5):last-child)>*{grid-column:span 2}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(5):last-child)>:nth-child(n+4),.related:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(7):last-child),.related:has(>:nth-child(7):last-child){grid-template-columns:repeat(12,1fr)}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(7):last-child)>*,.related:has(>:nth-child(7):last-child)>*{grid-column:span 3}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(7):last-child)>:nth-child(n+5),.related:has(>:nth-child(7):last-child)>:nth-child(n+5){grid-column:span 4}
+  .cards:not(.cards--4):not(.ais-cards2):has(>:nth-child(10):last-child),.related:has(>:nth-child(10):last-child){grid-template-columns:repeat(5,1fr)}
+}
+
+.table-wrap,.sp-tbl,.tg-table,.tg-tbl{margin-top:24px}
+.table-wrap+.prose,.table-wrap+p,.table-wrap+h3,.section>.table-wrap+*{margin-top:32px}
+
+/* White enquiry form on the blue band: fields need their own light styling */
+:is(.wd-cta,.wr-cta)>form.contact-form .field :is(input,textarea,select){background:#fff;border-color:#c3ced9;color:var(--ink)}
+:is(.wd-cta,.wr-cta)>form.contact-form .field :is(input,textarea)::placeholder{color:#8a96a3}
+:is(.wd-cta,.wr-cta)>form.contact-form .field label{color:#465260}
+@media(max-width:820px){.prose a.btn{display:inline-flex;padding:12px 10px 12px 22px}}
