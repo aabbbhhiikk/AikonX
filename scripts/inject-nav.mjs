@@ -1,7 +1,8 @@
 /* Post-build step: writes the shared nav (scripts/nav-menu.mjs) into the
    static HTML of every built page, removes the legacy header/mobile menu,
    fixes the footer Services links, and checks JSON-LD.  Usage: node scripts/inject-nav.mjs [distDir] */
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 import { renderNav } from './nav-menu.mjs';
 
@@ -63,6 +64,19 @@ function stageRail(html) {
   return html.replace(/(<section class="pagehero[^"]*"[^>]*>[\s\S]*?)(<\/section>)/, (m, a, b) => a + rail + b);
 }
 
+// Browsers keep CSS and JS for a week (server Cache-Control), so a returning visitor would get
+// new HTML with old styles. Stamp each local stylesheet/script link with a hash of its content.
+const stampCache = new Map();
+function stamp(html) {
+  return html.replace(/(href|src)="(\/[\w./-]+\.(?:css|js))(?:\?[^"]*)?"/g, (m, attr, path) => {
+    if (!stampCache.has(path)) {
+      const f = join(DIST, path);
+      stampCache.set(path, existsSync(f) ? createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 10) : null);
+    }
+    const h = stampCache.get(path);
+    return h ? `${attr}="${path}?v=${h}"` : m;
+  });
+}
 const warnings = [];
 const warn = (w) => { warnings.push(w); console.warn('[nav] WARN ' + w); };
 let done = 0;
@@ -97,6 +111,7 @@ for (const file of walk(DIST)) {
   if (/<header class="nav"/.test(html) || /class="mobile-menu"/.test(html)) warn(`${rel}: legacy header still present`);
   html = stageRail(localFonts(html));
   checkSchema(html, rel, warn);
+  html = stamp(html);
   writeFileSync(file, html);
   done++;
 }
