@@ -536,3 +536,10 @@ main .fx-pills-title{font-family:var(--display);font-size:clamp(1.3rem,1.9vw,1.7
 .pagehero.pagehero.has-img>.pagehero__img{grid-column:1;grid-row:1;width:100%;max-width:300px;margin:0 auto 14px}
 .pagehero .headline.headline--long{font-size:clamp(1.8rem,8vw,2.3rem)}
 }
+
+/* Buttons inside text blocks keep a readable label */
+.section:not(.cta-band) .prose a.btn.btn--nav,.section:not(.cta-band) .prose a.btn.btn--nav:hover{color:#fff;text-decoration:none}
+/* Landing pages: step numbers sit on the line, titles below them */
+.cards--4.lp-steps.lp-steps:has(>.card>.num)>.card{padding:0 28px 0 0}
+.cards--4.lp-steps.lp-steps:has(>.card>.num)>.card::after{display:none}
+.cards--4.lp-steps.lp-steps:has(>.card>.num)>.card .num{position:relative;left:0;top:0;width:44px;min-width:0;height:44px;padding:0;margin-bottom:24px}
