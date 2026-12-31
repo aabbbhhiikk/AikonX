@@ -283,3 +283,33 @@ main.au-id .au-q li b{font-size:14px}
 
 /* no single words left on a last line */
 :is(main.at-id .at-dash,main.an-id :is(.an-cmp,.an-doc),main.au-id :is(.au-rep,.au-mx)) :is(span,p,b,.at-q){text-wrap:balance}
+
+/* Simpler scenes */
+main.an-id .an-fix{margin:0}
+main.an-id .an-fix img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;mix-blend-mode:multiply}
+@media(max-width:999px){main.an-id .an-top .an-fix{margin-top:36px}}
+@media(min-width:1000px){
+main.an-id .an-top:has(>.an-fix){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,6vw,112px);align-items:center}
+main.an-id .an-top:has(>.an-fix)>.prose{display:block;max-width:none;margin:0}
+main.an-id .an-top:has(>.an-fix)>.prose h2{margin-bottom:20px}
+}
+main.at-id .at-trip{margin:40px 0 0;padding:clamp(28px,4vw,56px);background:#fff;color:var(--ink)}
+main.at-id .at-trip>strong{display:block;font:650 clamp(1.35rem,2vw,1.75rem)/1.2 var(--display);letter-spacing:-.02em}
+main.at-id .at-trip ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(32px,3.6vw,48px) 0 0;padding:0;list-style:none}
+main.at-id .at-trip li{position:relative;margin:0;padding:0 16px 0 0}
+main.at-id .at-trip li::before{display:none}
+main.at-id .at-trip li:not(:last-child)::after{content:'';position:absolute;left:76px;right:12px;top:31px;height:2px;background:#6fb0ea}
+main.at-id .at-trip i{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;background:#eaf3fc;color:#006cd2}
+main.at-id .at-trip i svg{width:28px;height:28px}
+main.at-id .at-trip .is-won i{background:#006cd2;color:#fff}
+main.at-id .at-trip b{display:block;font:650 1.2rem/1.25 var(--display);letter-spacing:-.015em}
+main.at-id .at-trip span{display:block;margin-top:4px;color:#465260;font-size:16px;line-height:1.4}
+main.at-id .at-trip>p{margin:clamp(28px,3vw,40px) 0 0;padding-top:22px;border-top:1px solid var(--line);color:var(--ink);font-size:17px}
+@media(max-width:860px){
+main.at-id .at-trip ol{grid-template-columns:1fr}
+main.at-id .at-trip li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:18px;align-content:center;min-height:52px;padding:0 0 28px}
+main.at-id .at-trip li:last-child{padding-bottom:0}
+main.at-id .at-trip i{grid-row:1/span 2;width:52px;height:52px;margin:0}
+main.at-id .at-trip li b{align-self:end}
+main.at-id .at-trip li:not(:last-child)::after{left:25px;right:auto;top:52px;bottom:0;width:2px;height:auto}
+}
