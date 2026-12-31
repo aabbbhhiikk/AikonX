@@ -219,3 +219,25 @@ main.lo-id .st:has(>.card>.num)>.card::before{height:6px;top:19px;background:rep
 main.pi .inc .pi-scene{background:#eaf3fc}
 main.ps-id .inc .pi-scene{background:none}
 main.au-id .inc .card{align-content:start}
+
+/* Analytics: a tag console */
+main.an-id .an-board table{min-width:0;border:1px solid var(--line);background:#fff;font-size:16px}
+main.an-id .an-board :is(th,td){border-width:0 0 1px;padding:20px 24px;vertical-align:middle}
+main.an-id .an-board tbody th{width:36%;font-size:1.15rem}
+main.an-id .an-board tbody th .pi-ico{display:inline-grid;vertical-align:middle;margin:0 18px 0 0;background:var(--ink);color:#4da3ff}
+
+/* About */
+main.ab-id .ab-svc{max-width:none;margin-top:clamp(40px,5vw,64px)}
+main.ab-id .ab-svc .ab-list{margin:0;max-width:none}
+main.ab-id .ab-svc>p{margin-top:28px}
+@media(min-width:1000px){main.ab-id .ab-svc .ab-list{grid-template-columns:repeat(12,minmax(0,1fr))}main.ab-id .ab-list>li{grid-column:span 3}main.ab-id .ab-list>li:nth-child(n+5){grid-column:span 4}}
+
+/* Contact: numbered steps */
+main.co-id .co-steps{display:grid;gap:0;margin-top:24px;max-width:none}
+main.co-id .co-step{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line);color:var(--ink);font-size:18px;line-height:1.5}
+main.co-id .co-step b{display:grid;place-items:center;width:56px;height:56px;background:#006cd2;color:#fff;font:650 1.4rem var(--display)}
+main.co-id .co-step:last-child b{background:var(--amber);color:var(--ink)}
+main.pi .inc .card:has(>.pi-scene)>h2{margin:26px 26px 0;font-size:clamp(1.5rem,2.1vw,1.95rem)}
+main.ab-id .pi-row>.prose>p+h2{margin-top:36px}
+main.as-id .ais-timeline ol>li::before{left:22px!important;top:20px!important;width:36px!important;height:36px!important;background:#006cd2!important;color:#fff!important;font-size:.95rem!important;border:0!important}
+main.as-id .ais-timeline ol>li{padding:72px 22px 22px!important}

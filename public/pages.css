@@ -543,3 +543,22 @@ main .fx-pills-title{font-family:var(--display);font-size:clamp(1.3rem,1.9vw,1.7
 .cards--4.lp-steps.lp-steps:has(>.card>.num)>.card{padding:0 28px 0 0}
 .cards--4.lp-steps.lp-steps:has(>.card>.num)>.card::after{display:none}
 .cards--4.lp-steps.lp-steps:has(>.card>.num)>.card .num{position:relative;left:0;top:0;width:44px;min-width:0;height:44px;padding:0;margin-bottom:24px}
+
+/* One reading font for small labels, table headings and form labels */
+.eyebrow,.fx-kicker,.fx-pills-title,.card .num,.table-wrap thead th,.price-label,.field label,.footer__col h3,.ax-stage__label,.ax-stage li b,.prose ol>li::before{font-family:var(--font)!important}
+.table-wrap thead th,.field label,.footer__col h3,.ax-stage__label{letter-spacing:.01em!important;text-transform:none!important}
+.table-wrap thead th,.footer__col h3{font-size:14px;font-weight:600}
+.field label,.ax-stage__label{font-size:13.5px;font-weight:600}
+.source-note em{font-style:normal}
+
+/* Tables that would scroll sideways on a phone stack into labelled rows (class set in pages.js) */
+@media(max-width:680px){
+.is-stack{overflow:visible!important}
+.is-stack table,.is-stack tbody,.is-stack tr,.is-stack :is(tbody th,td){display:block;width:auto!important;min-width:0!important}
+.is-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.is-stack table{border:0!important;background:none!important}
+.is-stack tr{margin-bottom:16px;border:1px solid var(--line);border-top:3px solid #006cd2;background:#fff}
+.is-stack :is(tbody th,td){padding:14px 18px!important;border:0!important;border-bottom:1px solid var(--line)!important;text-align:left;white-space:normal}
+.is-stack tr>:last-child{border-bottom:0!important}
+.is-stack [data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;color:#5b6672;font:600 13px/1.4 var(--font)}
+}

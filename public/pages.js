@@ -120,3 +120,21 @@ document.write('<script src="/contact-form.js"><\/script>');
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Phone tables: label each cell with its column heading so wide tables can stack. */
+(function () {
+  var d = document;
+  function stack() {
+    if (window.innerWidth > 680) return;
+    [].forEach.call(d.querySelectorAll('main table, article table'), function (t) {
+      var wrap = t.parentElement, heads = t.querySelectorAll('thead th');
+      if (!heads.length || wrap.classList.contains('is-stack') || wrap.scrollWidth <= wrap.clientWidth + 2) return;
+      [].forEach.call(t.querySelectorAll('tbody tr'), function (r) {
+        [].forEach.call(r.children, function (c, i) { if (i && heads[i]) c.setAttribute('data-label', heads[i].textContent.trim()); });
+      });
+      wrap.classList.add('is-stack');
+    });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', stack); else stack();
+  window.addEventListener('resize', stack);
+})();
